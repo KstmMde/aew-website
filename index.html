@@ -61,8 +61,9 @@ body{transition:background-color .6s ease,color .6s ease}
   background:radial-gradient(closest-side,color-mix(in srgb,var(--mint) 30%,transparent),transparent);filter:blur(6px)}
 .talking .globe::after{opacity:0}
 /* the welcome: says hello once, then hands over to the one line */
-.line{display:grid;place-items:center}
-.line>*{grid-area:1/1}
+.line{position:relative}
+/* the welcome floats over the line's spot, so it takes no room once it has gone */
+.line .hello{position:absolute;left:50%;top:50%;width:min(92vw,720px);translate:-50% -50%}
 .hello{margin:0;font:400 clamp(22px,3.4vw,30px)/1.2 var(--body);color:var(--mist);letter-spacing:-.01em;opacity:0;pointer-events:none;
   animation:hello 3.1s cubic-bezier(.2,.7,.2,1) .35s both}
 .hello b{display:block;font:800 clamp(36px,6.4vw,64px)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:12ch;margin-inline:auto;color:var(--cloud);margin-top:6px;
@@ -647,7 +648,7 @@ body.dv-open{overflow:hidden}
   </div>
   <form class="taskbox" id="typeInstead" autocomplete="off">
     <label class="sr" for="tbText">Type your task</label>
-    <textarea id="tbText" rows="1" placeholder="Or type the task in your own words"></textarea>
+    <textarea id="tbText" rows="1" placeholder="Or type the task"></textarea>
     <div class="tbfiles" id="tbFiles" aria-live="polite"></div>
     <div class="tbrow">
       <input type="file" id="tbFile" aria-label="Attach a file to your task" hidden accept=".pdf,.docx,.xlsx,.txt,.csv,.md">
