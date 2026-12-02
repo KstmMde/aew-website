@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Address of the AEW buffer service. Empty = demo mode (nothing is sent anywhere). -->
+<!-- Address of the AEWAI buffer service. Empty = demo mode (nothing is sent anywhere). -->
 <meta name="aew-api" content="https://aew-forms.aew-workflow.workers.dev">
 <meta name="aew-turnstile" content="0x4AAAAAAFs829_Xa-ysoAu-">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://aiemployeeworkflow.com/">
 <meta name="theme-color" content="#03100f">
 <script>/* Apply the visitor's saved orb color before the page paints, so there is no green flash. */
+try{if(sessionStorage.getItem('aew-hi'))document.documentElement.classList.add('no-hello');sessionStorage.setItem('aew-hi','1')}catch(e){}
 try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow:'#100d03'};if(c[o]){document.documentElement.dataset.orb=o;document.querySelector('meta[name="theme-color"]').content=c[o]}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Employee Workflow">
@@ -49,6 +50,65 @@ try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow
 .osw[aria-checked="true"]{border-color:var(--cloud);transform:scale(1.14);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 0 18px -1px var(--c)}
 .emp .orbpick{margin:8px 0 2px}
 body{transition:background-color .6s ease,color .6s ease}
+/* ---------- First screen, Dec 2 redesign: the orb, one line, one box. Everything else steps back. ---------- */
+/* a soft aura in the orb's color behind everything, and a pool of light under the orb, like it sits on a stage */
+#home{position:relative;isolation:isolate;gap:22px}
+#home::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38rem 30rem at 50% 38%,color-mix(in srgb,var(--mint) 13%,transparent),transparent 70%);
+  animation:aura 9s ease-in-out infinite}
+@keyframes aura{50%{opacity:.6;transform:scale(1.04)}}
+.globe::after{content:"";position:absolute;left:18%;right:18%;bottom:-7%;height:12%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--mint) 30%,transparent),transparent);filter:blur(6px)}
+.talking .globe::after{opacity:0}
+/* the welcome: says hello once, then hands over to the one line */
+.line{display:grid;place-items:center}
+.line>*{grid-area:1/1}
+.hello{margin:0;font:400 clamp(22px,3.4vw,30px)/1.2 var(--body);color:var(--mist);letter-spacing:-.01em;opacity:0;pointer-events:none;
+  animation:hello 3.1s cubic-bezier(.2,.7,.2,1) .35s both}
+.hello b{display:block;font:800 clamp(36px,6.4vw,64px)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:12ch;margin-inline:auto;color:var(--cloud);margin-top:6px;
+  background:linear-gradient(100deg,var(--cloud) 30%,var(--mint) 50%,var(--cloud) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sheen 2.4s ease .6s both}
+@keyframes hello{0%{opacity:0;transform:translateY(10px);filter:blur(6px)}18%{opacity:1;transform:none;filter:none}74%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.line .invite{animation:inviteIn .8s ease 3.1s both}
+@keyframes inviteIn{from{opacity:0;transform:translateY(8px)}}
+.no-hello .hello{display:none}.no-hello .line .invite{animation:inviteIn .6s ease both}
+.invite{font:600 clamp(22px,3.2vw,28px)/1.25 var(--display);letter-spacing:-.02em}
+/* the explaining sentence stays for screen readers only */
+.invite-sub{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* orb colors: a slim capsule at the top of the screen */
+#home>.orbpick{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);left:50%;transform:translateX(-50%);z-index:19;
+  gap:6px;padding:6px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(10px)}
+#home>.orbpick .osw{width:16px;height:16px;border-width:0;box-shadow:none;position:relative}
+#home>.orbpick .osw::before{content:"";position:absolute;inset:-12px}             /* 40px tap target around a small dot */
+#home>.orbpick .osw[aria-checked="true"]{width:34px;border-radius:999px;transform:none;box-shadow:0 0 12px -2px var(--c);
+  background:var(--c)}
+#home>.orbpick .osw:hover{transform:scale(1.15)}
+#home>.orbpick .osw{transition:width .35s cubic-bezier(.2,.8,.2,1),transform .2s,background .3s}
+/* one box: attach, words, hand it off, on one line */
+.taskbox{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:8px 8px 8px 10px;border-radius:999px;max-width:560px;
+  background:color-mix(in srgb,var(--deep) 80%,transparent);border-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 18px 40px -30px #000}
+.taskbox .tbrow{display:contents}
+.taskbox textarea{grid-column:2;grid-row:1;padding:8px 2px;font-size:16px;max-height:140px}
+.taskbox #tbAttach{grid-column:1;grid-row:1}
+.taskbox .tbgo{grid-column:3;grid-row:1;padding:10px 16px;border-radius:999px;font-size:14px}
+.taskbox .tbfiles{grid-column:1/-1;grid-row:2;padding:2px 8px 4px}
+.taskbox .tbhint{display:none;grid-column:1/-1;grid-row:3;padding:0 10px 4px}
+.taskbox .tbhint.err{display:block}
+.taskbox:has(.tbfiles:not(:empty)),.taskbox:has(.tbhint.err){border-radius:24px}
+@media (max-width:520px){.taskbox textarea{min-height:0}.taskbox{padding-left:8px}}
+/* voice: one quiet round button in the corner, no label */
+.vrow{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:18;margin:0}
+.vtoggle{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--deep) 70%,transparent);opacity:.8}
+.vtoggle svg{width:19px;height:19px}
+.vtoggle .vlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vtoggle.rec{border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+/* the beta note: small, at the foot */
+.disclaim{margin:6px 0 0;font-size:12px;letter-spacing:.01em;color:color-mix(in srgb,var(--mist) 60%,transparent)}
+/* phones: the top bar keeps just the employee's face, so the color capsule fits between */
+@media (max-width:600px){body .empchip{font-size:0;gap:0;padding:5px}body .empchip .count{margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.hello,.hello b,.line .invite,#home::before{animation-duration:.01s!important;animation-delay:0s!important}.hello{display:none}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{min-height:100%}
@@ -539,9 +599,10 @@ body.dv-open{overflow:hidden}
 <main id="home">
   <h1 class="sr-only">AI Employee Workflow: an AI Employee you hand work to by voice</h1>
   <button class="globe" id="globeBtn" aria-label="Tap to talk to your AI Employee" title="Tap to talk"><canvas id="globe"></canvas></button>
-  <p class="invite" id="invite">Tap to activate <span>your AI Employee.</span></p>
+  <div class="line"><p class="hello" aria-hidden="true">Welcome to <b>AI Employee Workflow</b></p>
+  <p class="invite" id="invite">Tap to activate <span>your AI Employee.</span></p></div>
   <p class="invite-sub" id="inviteSub">Your AI Employee starts working the moment you give it its first task.</p>
-  <div class="orbpick" id="orbPick" role="radiogroup" aria-label="Pick your orb"><span class="olabel">Pick your orb</span><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
+  <div class="orbpick" id="orbPick" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
   <div class="sheet" id="signin" hidden>
     <h2>Activate your AI Employee</h2>
     <p>Sign in with an account you already use. It takes a few seconds.</p>
@@ -586,7 +647,7 @@ body.dv-open{overflow:hidden}
   </div>
   <form class="taskbox" id="typeInstead" autocomplete="off">
     <label class="sr" for="tbText">Type your task</label>
-    <textarea id="tbText" rows="1" placeholder="Or type your task in your own words…"></textarea>
+    <textarea id="tbText" rows="1" placeholder="Or type the task in your own words"></textarea>
     <div class="tbfiles" id="tbFiles" aria-live="polite"></div>
     <div class="tbrow">
       <input type="file" id="tbFile" aria-label="Attach a file to your task" hidden accept=".pdf,.docx,.xlsx,.txt,.csv,.md">
@@ -595,7 +656,7 @@ body.dv-open{overflow:hidden}
       <button type="submit" class="btn go tbgo" id="tbSend" disabled>Hand it off</button>
     </div>
   </form>
-  <p class="disclaim" id="disclaim">Beta: your AI Employee can make mistakes. Check its work before you rely on it.</p>
+  <p class="disclaim" id="disclaim">Beta. Your AI Employee can make mistakes, so check its work.</p>
   <div class="composer" id="composer" hidden>
     <div class="bar2">
       <input id="cmsg" placeholder="Message your AI Employee" aria-label="Message your AI Employee">
@@ -1157,7 +1218,7 @@ let listenTarget=null;
 const listenBox=()=>listenTarget||task;
 let rec=null,listening=false,finalText='',startAt=0,tick=null,quiet=null;
 /* ---------- Conversation mode (Nov 25 2026, stage 2) ----------
-   One spoken session. You talk, a pause ends your turn, AEW answers out loud and opens
+   One spoken session. You talk, a pause ends your turn, AEWAI answers out loud and opens
    the mic again on its own. Talking while it speaks cuts it off. No clicks in between. */
 let convo=null,turnQuiet=null,turnMax=null,bargeTimer=null;
 const TURN_QUIET_MS=1300, TURN_MAX_MS=90000, BARGE_LEVEL=0.22;
@@ -1170,7 +1231,7 @@ function sayIdle(){
     setTimeout(()=>{clearInterval(t);res()},25000);
   });
 }
-/* Watch the mic while AEW talks. Loud enough for a moment = you cut in. */
+/* Watch the mic while AEWAI talks. Loud enough for a moment = you cut in. */
 function watchBarge(){
   stopBarge();let hot=0;
   bargeTimer=setInterval(()=>{
@@ -1289,7 +1350,7 @@ function dictate(field,btn,onChange){
 const VOICE_SECS=90,VOICE_BYTES=1500000,VOICE_SAY_MAX=700;
 let voiceOn=false,rbox=null,vplay=null,vtask={};
 /* Stage 1 of the conversation build (Nov 25 2026): one voice session state for the whole
-   page, and one queue for everything AEW says, so two lines never overlap. */
+   page, and one queue for everything AEWAI says, so two lines never overlap. */
 let vstate='idle',sayBusy=false,sayRes=null,greeted=false;const sayQ=[];
 function setVstate(s){
   if(vstate===s)return;
@@ -1314,7 +1375,7 @@ function setVoice(on){
   const vl=$('vlabel');if(vl)vl.textContent=voiceOn?'Voice on':'Voice off';
   if(!voiceOn)stopSpeaking();
 }
-/* Everything AEW says out loud goes through say(). Lines queue and play in order. */
+/* Everything AEWAI says out loud goes through say(). Lines queue and play in order. */
 function say(text){
   if(!voiceOn||!VOICE)return;
   const line=String(text||'').replace(/\s+/g,' ').trim();
