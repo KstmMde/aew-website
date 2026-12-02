@@ -26,14 +26,14 @@ try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Employee Workflow","url":"https://aiemployeeworkflow.com/","email":"hello@aiemployeeworkflow.com","logo":"https://aiemployeeworkflow.com/favicon.svg"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: the globe owns the screen. One sentence under it. Everything else appears after they talk, or one tap away in a quiet corner menu. Single committed dark look. */
 :root{
   --ink:#03100f;  --deep:#062220;  --line:#12403b;
   --mint:#2ee8b5; --mist:#a9d9cc;  --cloud:#effcf8; --warm:#ffd7a8;
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
-  --body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;
 }
@@ -64,17 +64,26 @@ body{transition:background-color .6s ease,color .6s ease}
 .line{position:relative}
 /* the welcome floats over the line's spot, so it takes no room once it has gone */
 .line .hello{position:absolute;left:50%;top:50%;width:min(92vw,720px);translate:-50% -50%}
-.hello{margin:0;font:400 clamp(22px,3.4vw,30px)/1.2 var(--body);color:var(--mist);letter-spacing:-.01em;opacity:0;pointer-events:none;
+.hello{margin:0;font:300 clamp(20px,3.2vw,28px)/1.25 var(--body);color:var(--mist);letter-spacing:-.01em;opacity:0;pointer-events:none;
   animation:hello 3.1s cubic-bezier(.2,.7,.2,1) .35s both}
-.hello b{display:block;font:800 clamp(36px,6.4vw,64px)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:12ch;margin-inline:auto;color:var(--cloud);margin-top:6px;
+.hello b{display:block;font:300 clamp(36px,6.4vw,62px)/1.04 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:12ch;margin-inline:auto;color:var(--cloud);margin-top:6px;
   background:linear-gradient(100deg,var(--cloud) 30%,var(--mint) 50%,var(--cloud) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   animation:sheen 2.4s ease .6s both}
 @keyframes hello{0%{opacity:0;transform:translateY(10px);filter:blur(6px)}18%{opacity:1;transform:none;filter:none}74%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
-.line .invite{animation:inviteIn .8s ease 3.1s both}
+/* the second message: the job prompt, same fade, right after the welcome */
+.hello.h2{animation-delay:3.55s}.hello.h2 b{animation-delay:3.8s}
+.line .invite{animation:inviteIn .9s ease 6.8s both}
+/* what stays: one soft glowing reminder that gently pulses */
+.invite.glow{font:400 clamp(18px,2.6vw,24px)/1.3 var(--display);letter-spacing:-.01em;color:color-mix(in srgb,var(--mint) 45%,var(--cloud));
+  text-shadow:0 0 18px color-mix(in srgb,var(--mint) 70%,transparent),0 0 4px color-mix(in srgb,var(--mint) 50%,transparent)}
+.invite.glow span{display:block;margin-top:6px;font:300 clamp(14px,1.8vw,16px)/1.35 var(--body);color:color-mix(in srgb,var(--mint) 70%,var(--cloud))}
+.line .invite.glow{animation:inviteIn .9s ease 6.8s both,glow 3.4s ease-in-out 7.7s infinite}
+.no-hello .line .invite.glow{animation:inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite}
+@keyframes glow{50%{opacity:.55;text-shadow:0 0 6px color-mix(in srgb,var(--mint) 35%,transparent)}}
 @keyframes inviteIn{from{opacity:0;transform:translateY(8px)}}
 .no-hello .hello{display:none}.no-hello .line .invite{animation:inviteIn .6s ease both}
-.invite{font:600 clamp(22px,3.2vw,28px)/1.25 var(--display);letter-spacing:-.02em}
+.invite{font:500 clamp(22px,3.2vw,28px)/1.25 var(--display);letter-spacing:-.02em}
 /* the explaining sentence stays for screen readers only */
 .invite-sub{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* orb colors: a slim capsule at the top of the screen */
@@ -87,6 +96,15 @@ body{transition:background-color .6s ease,color .6s ease}
   background:var(--c)}
 #home>.orbpick .osw:hover{transform:scale(1.15)}
 #home>.orbpick .osw{transition:width .35s cubic-bezier(.2,.8,.2,1),transform .2s,background .3s}
+/* the colors hide behind an arrow: closed shows only your color, the arrow brings the rest out */
+#home>.orbpick .oswset{display:flex;gap:6px;align-items:center}
+#home>.orbpick .ocaret{width:20px;height:20px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--mist);cursor:pointer;position:relative;transition:transform .3s}
+#home>.orbpick .ocaret::before{content:"";position:absolute;inset:-10px}
+#home>.orbpick:not(.closed) .ocaret{transform:rotate(180deg)}
+#home>.orbpick.closed .osw:not([aria-checked="true"]){display:none}
+#home>.orbpick.closed .osw[aria-checked="true"]{width:16px;box-shadow:0 0 10px -2px var(--c)}
+#home>.orbpick:not(.closed) .oswset{animation:oswOut .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes oswOut{from{opacity:.3;transform:translateX(8px)}}
 /* one box: attach, words, hand it off, on one line */
 .taskbox{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:8px 8px 8px 10px;border-radius:999px;max-width:560px;
   background:color-mix(in srgb,var(--deep) 80%,transparent);border-color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 18px 40px -30px #000}
@@ -109,7 +127,7 @@ body{transition:background-color .6s ease,color .6s ease}
 .disclaim{margin:6px 0 0;font-size:12px;letter-spacing:.01em;color:color-mix(in srgb,var(--mist) 60%,transparent)}
 /* phones: the top bar keeps just the employee's face, so the color capsule fits between */
 @media (max-width:600px){body .empchip{font-size:0;gap:0;padding:5px}body .empchip .count{margin-left:6px}}
-@media (prefers-reduced-motion:reduce){.hello,.hello b,.line .invite,#home::before{animation-duration:.01s!important;animation-delay:0s!important}.hello{display:none}}
+@media (prefers-reduced-motion:reduce){.hello,.hello b,.line .invite,.line .invite.glow,#home::before{animation-duration:.01s!important;animation-delay:0s!important}.hello{display:none}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{min-height:100%}
@@ -601,9 +619,10 @@ body.dv-open{overflow:hidden}
   <h1 class="sr-only">AI Employee Workflow: an AI Employee you hand work to by voice</h1>
   <button class="globe" id="globeBtn" aria-label="Tap to talk to your AI Employee" title="Tap to talk"><canvas id="globe"></canvas></button>
   <div class="line"><p class="hello" aria-hidden="true">Welcome to <b>AI Employee Workflow</b></p>
-  <p class="invite" id="invite">Tap to activate <span>your AI Employee.</span></p></div>
+  <p class="hello h2" aria-hidden="true">Tell me the job you want completed <b>in your own words.</b></p>
+  <p class="invite glow" id="invite">Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span></p></div>
   <p class="invite-sub" id="inviteSub">Your AI Employee starts working the moment you give it its first task.</p>
-  <div class="orbpick" id="orbPick" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
+  <div class="orbpick closed" id="orbPick"><span class="oswset" id="oswSet" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></span><button class="ocaret" id="oCaret" aria-label="Show orb colors" aria-expanded="false" aria-controls="oswSet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="sheet" id="signin" hidden>
     <h2>Activate your AI Employee</h2>
     <p>Sign in with an account you already use. It takes a few seconds.</p>
@@ -1001,6 +1020,11 @@ document.querySelectorAll('.osw').forEach(b=>{
     const n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
     if(n){e.preventDefault();const nb=all[(i+n+all.length)%all.length];nb.focus();setOrb(nb.dataset.orb)}});
 });
+/* the arrow hides and shows the colors; picking one, or tapping your color while closed, works too */
+const oPick=$('orbPick'),oCaret=$('oCaret');let oT=0;
+const setPickOpen=o=>{clearTimeout(oT);oPick.classList.toggle('closed',!o);oCaret.setAttribute('aria-expanded',String(o));oCaret.setAttribute('aria-label',o?'Hide orb colors':'Show orb colors')};
+oCaret.addEventListener('click',e=>{e.stopPropagation();setPickOpen(oPick.classList.contains('closed'))});
+oPick.querySelectorAll('.osw').forEach(b=>b.addEventListener('click',()=>{if(oPick.classList.contains('closed')){setPickOpen(true);return}oT=setTimeout(()=>setPickOpen(false),700)}));
 /* the picker shows on the welcome screen and steps aside while you talk or sign in */
 const syncPick=()=>{$('orbPick').hidden=$('inviteSub').hidden};syncPick();
 new MutationObserver(syncPick).observe($('inviteSub'),{attributes:true,attributeFilter:['hidden']});
@@ -1452,7 +1476,7 @@ let activatedVia='';
 function needSignin(t){if(activated)return false;if(t)pendingTask=t;$('composer').hidden=true;home.classList.remove('chatting');showSignin();return true}
 function activate(via){
   activated=true;activatedVia=via||'';syncAcct();if(pendingTask){const t=pendingTask;pendingTask='';setTimeout(()=>{task.value=t;toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
-  $('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;
+  $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;
   $('inviteSub').textContent='Tap me to talk, or type it below. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
   setStatus(via?`Activated with ${via}`:'Activated','idle');
 }
@@ -1858,7 +1882,7 @@ $('exportBtn').addEventListener('click',()=>{$('dataNote').textContent='Exports 
 let eraseArm=false;$('eraseBtn').addEventListener('click',()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';$('dataNote').textContent='This clears what it learned about you. Your plan stays.';setTimeout(()=>{eraseArm=false;$('eraseBtn').textContent='Erase'},4000);return}
   eraseArm=false;$('eraseBtn').textContent='Erase';libItems.length=0;drawLib();$('dataNote').textContent='Erased. Your AI Employee starts fresh.'});
 $('logout').addEventListener('click',()=>{fetch('/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});activated=false;activatedVia='';syncAcct();setModal('setModal',false);go('');
-  $('invite').innerHTML='Tap to activate <span>your AI Employee.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
+  $('invite').classList.add('glow');$('invite').innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
   panel.hidden=true;home.classList.remove('talking');$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;$('signin').hidden=true;$('composer').hidden=true;home.classList.remove('chatting');thread.innerHTML='';setStatus('Signed out','idle')});
 $('copy2').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('mail2').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('mail2'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)});
 const _useTask=useTask;useTask=function(u){_useTask(u);$('setUse').textContent='';$('setBar').style.width=Math.min(100,used/CAP*100)+'%'};
@@ -1881,7 +1905,7 @@ $('copy').addEventListener('click',async e=>{
     if(VOICE){const vr=$('vrow');if(vr)vr.hidden=false;
       [$('cspeak'),$('hspeak')].forEach(b=>{if(b){b.hidden=false;b.addEventListener('click',()=>setVoice(!voiceOn))}});
       let saved='1';try{saved=localStorage.getItem('aew_voice')||'1'}catch(_){}setVoice(saved==='1')}
-    if(me.name){const first=String(me.name).split(' ')[0];$('invite').innerHTML='';$('invite').append('Welcome, '+first+'. ');const sp=document.createElement('span');sp.textContent='Tell me the task in your own words.';$('invite').append(sp)}
+    if(me.name){const first=String(me.name).split(' ')[0];$('invite').classList.remove('glow');$('invite').innerHTML='';$('invite').append('Welcome, '+first+'. ');const sp=document.createElement('span');sp.textContent='Tell me the task in your own words.';$('invite').append(sp)}
   }catch(_){}
 })();
 })();
