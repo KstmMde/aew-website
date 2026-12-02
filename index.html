@@ -11,6 +11,8 @@
 <meta name="description" content="AI Employee Workflow gives small business owners and professionals an AI Employee you hand work to by voice. Say the task, watch it work, and get it done.">
 <link rel="canonical" href="https://aiemployeeworkflow.com/">
 <meta name="theme-color" content="#03100f">
+<script>/* Apply the visitor's saved orb color before the page paints, so there is no green flash. */
+try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow:'#100d03'};if(c[o]){document.documentElement.dataset.orb=o;document.querySelector('meta[name="theme-color"]').content=c[o]}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Employee Workflow">
 <meta property="og:title" content="AI Employee Workflow">
@@ -34,6 +36,19 @@
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;
 }
+/* Orb colors: the visitor picks an orb and the whole site takes on its tint. Green is the default. */
+:root[data-orb="blue"]{--ink:#030a14;--deep:#07182c;--line:#15365a;--mint:#4da3ff;--mist:#aac6e4;--cloud:#eef6ff}
+:root[data-orb="red"]{--ink:#120405;--deep:#230a0d;--line:#4c1a21;--mint:#ff5468;--mist:#e2b3b9;--cloud:#fff1f2}
+:root[data-orb="yellow"]{--ink:#100d03;--deep:#211b07;--line:#4a3d12;--mint:#ffd23f;--mist:#dfd4a9;--cloud:#fffbea}
+.orbpick{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.orbpick .olabel{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-right:2px}
+.osw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.55) 0 7%,var(--c) 34%,color-mix(in srgb,var(--c) 28%,#000) 100%);
+  box-shadow:0 0 14px -3px var(--c);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.osw:hover{transform:scale(1.12);box-shadow:0 0 18px -1px var(--c)}
+.osw[aria-checked="true"]{border-color:var(--cloud);transform:scale(1.14);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent),0 0 18px -1px var(--c)}
+.emp .orbpick{margin:8px 0 2px}
+body{transition:background-color .6s ease,color .6s ease}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{min-height:100%}
@@ -369,7 +384,6 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .who h2{font-size:26px;font-weight:800;margin-top:8px}
 .live-status{display:flex;align-items:center;gap:8px;color:var(--mint);font:500 15px var(--body)}
 .live-status svg{width:16px;height:16px}
-.locknote{font-size:13px;color:var(--warm);min-height:18px;margin:0}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px;margin:18px 0 22px}
 .tabs button{border:0;background:none;color:var(--mist);border-radius:999px;padding:9px 0;cursor:pointer;display:grid;place-items:center;position:relative}
 .tabs button::after{content:attr(aria-label);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12.5px var(--body);color:var(--cloud);background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 9px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
@@ -479,11 +493,11 @@ body.dv-open{overflow:hidden}
   font:500 13px/1 var(--body);letter-spacing:.01em;cursor:pointer;transition:opacity .2s,color .2s,border-color .2s,background .2s}
 .vtoggle svg{width:15px;height:15px;flex:none}
 .vtoggle .w1,.vtoggle .w2{opacity:0;transition:opacity .25s}
-.vtoggle:hover{opacity:1;border-color:var(--line);background:rgba(46,232,181,.04)}
+.vtoggle:hover{opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--mint) 4%,transparent)}
 .vtoggle.rec{opacity:1;color:var(--mint)}
 .vtoggle.rec .w1{opacity:.85}
 .vtoggle.rec .w2{opacity:.55}
-.vtoggle.rec:hover{border-color:rgba(46,232,181,.28);background:rgba(46,232,181,.07)}
+.vtoggle.rec:hover{border-color:color-mix(in srgb,var(--mint) 28%,transparent);background:color-mix(in srgb,var(--mint) 7%,transparent)}
 .vtoggle.talking .w1{animation:vwave 1.2s ease-in-out infinite}
 .vtoggle.talking .w2{animation:vwave 1.2s ease-in-out .18s infinite}
 @keyframes vwave{0%,100%{opacity:.25}50%{opacity:1}}
@@ -499,7 +513,7 @@ body.dv-open{overflow:hidden}
 <div class="scrim" id="scrim" hidden></div>
 <aside class="side" id="side" aria-label="Sidebar">
   <div class="top">
-    <a class="brandname" href="#"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16c-6-8-12-12-18-12a12 12 0 0 0 0 24c6 0 12-4 18-12zm0 0c6 8 12 12 18 12a12 12 0 0 0 0-24c-6 0-12 4-18 12z" fill="none" stroke="#2ee8b5" stroke-width="3.4"/></svg><span class="bn">AI Employee Workflow<span class="beta">Beta</span></span></a>
+    <a class="brandname" href="#"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16c-6-8-12-12-18-12a12 12 0 0 0 0 24c6 0 12-4 18-12zm0 0c6 8 12 12 18 12a12 12 0 0 0 0-24c-6 0-12 4-18 12z" fill="none" style="stroke:var(--mint)" stroke-width="3.4"/></svg><span class="bn">AI Employee Workflow<span class="beta">Beta</span></span></a>
     <button class="iconbtn" id="sideToggle" aria-label="Open sidebar" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
     </button>
@@ -527,6 +541,7 @@ body.dv-open{overflow:hidden}
   <button class="globe" id="globeBtn" aria-label="Tap to talk to your AI Employee" title="Tap to talk"><canvas id="globe"></canvas></button>
   <p class="invite" id="invite">Tap to activate <span>your AI Employee.</span></p>
   <p class="invite-sub" id="inviteSub">Your AI Employee starts working the moment you give it its first task.</p>
+  <div class="orbpick" id="orbPick" role="radiogroup" aria-label="Pick your orb"><span class="olabel">Pick your orb</span><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
   <div class="sheet" id="signin" hidden>
     <h2>Activate your AI Employee</h2>
     <p>Sign in with an account you already use. It takes a few seconds.</p>
@@ -614,8 +629,7 @@ body.dv-open{overflow:hidden}
     <p>Your AI Employee starts simple. As you work together it grows into your Digital Twin: your know-how, your standards, your voice.</p>
   </div>
   <div class="ladder">
-    <div class="lvl"><div class="face"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#2ee8b5" opacity=".85"/></svg></div><div><span class="tag">Day one</span><b>Your AI Employee</b><span>Takes tasks, shows its work, hands it back.</span></div></div>
-    <div class="lvl locked"><div class="face"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="#a9d9cc" stroke-width="2"/><circle cx="11" cy="11" r="3" fill="#ffd7a8"/></svg></div><div><span class="tag">Unlocks with use</span><b>Your persona</b><span>A few choices that shape how it looks and talks to you.</span></div></div>
+    <div class="lvl"><div class="face"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" style="fill:var(--mint)" opacity=".85"/></svg></div><div><span class="tag">Day one</span><b>Your AI Employee</b><span>Takes tasks, shows its work, hands it back.</span></div></div>
     <div class="lvl locked"><div class="face"><svg width="30" height="16" viewBox="0 0 60 32"><path d="M30 16c-6-8-12-12-18-12a12 12 0 0 0 0 24c6 0 12-4 18-12zm0 0c6 8 12 12 18 12a12 12 0 0 0 0-24c-6 0-12 4-18 12z" fill="none" stroke="#a9d9cc" stroke-width="3.5"/></svg></div><div><span class="tag">Earned</span><b>Your Digital Twin</b><span>Your Digital Twin AI Employee is working when you're not.</span></div></div>
   </div>
   <ul class="points">
@@ -761,10 +775,10 @@ body.dv-open{overflow:hidden}
   <button class="iconbtn x" id="empClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="who">
     <div class="ava"><canvas id="mini"></canvas>
-      <button class="pen" id="pen" aria-label="Customize"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button></div>
+      <button class="pen" id="pen" aria-label="Change your orb color" aria-expanded="false" aria-controls="orbPick2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button></div>
     <h2>Your AI Employee</h2>
     <div class="live-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span id="empStatus">Here and ready</span></div>
-    <p class="locknote" id="locknote" aria-live="polite"></p>
+    <div class="orbpick" id="orbPick2" role="radiogroup" aria-label="Pick your orb" hidden><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="act" aria-label="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
@@ -853,7 +867,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setEmp(false)});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   document.querySelectorAll('.tabpane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)}));
-$('pen').addEventListener('click',()=>{$('locknote').textContent='Your persona unlocks as you work together.';setTimeout(()=>$('locknote').textContent='',3200)});
+$('pen').addEventListener('click',()=>{const p=$('orbPick2'),open=p.hidden;p.hidden=!open;$('pen').setAttribute('aria-expanded',String(open))});
 const ICON_RUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>';
 const ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>';
 const clockTime=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();
@@ -899,11 +913,44 @@ addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),cx=b.left+
   if(now-G.lastMove>5000)G.sqV-=.012;                   /* waking from rest: a tiny hop */
   G.lastMove=now;});
 cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect();G.sqV+=.05;G.poke=.8;G.pokeX=(e.clientX-b.left)/b.width;G.pokeY=(e.clientY-b.top)/b.height});
-const MINT='46,232,181';
+/* ---------- Orb colors. Each one has its own motion on top of the shared moods:
+   green turns and breathes (the original), blue rolls in slow tides, red has a heartbeat,
+   yellow sparkles and sways on a tilted spin. The pick tints the whole site and is remembered
+   on this device. ---------- */
+const ORBS={green:{rgb:[46,232,181],hex:'#2ee8b5',ink:'#03100f',spin:1},
+  blue:{rgb:[77,163,255],hex:'#4da3ff',ink:'#030a14',spin:.65},
+  red:{rgb:[255,84,104],hex:'#ff5468',ink:'#120405',spin:.85},
+  yellow:{rgb:[255,210,63],hex:'#ffd23f',ink:'#100d03',spin:1.45}};
+let ORB=ORBS[document.documentElement.dataset.orb]?document.documentElement.dataset.orb:'green';
+const col=ORBS[ORB].rgb.slice();let MINT=col.map(Math.round).join(','),ACC=ORBS[ORB].hex;
+G.sty=1;                                  /* how much of the color's own motion shows; eases back in after a switch */
+function setOrb(k){
+  if(!ORBS[k])return;ORB=k;ACC=ORBS[k].hex;
+  if(k==='green')delete document.documentElement.dataset.orb;else document.documentElement.dataset.orb=k;
+  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=ORBS[k].ink;
+  try{localStorage.setItem('aew-orb',k)}catch(_){}
+  document.querySelectorAll('.osw').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.orb===k)));
+  G.sty=0;G.sqV+=.045;G.wake=1;           /* a little hop as it changes */
+}
+document.querySelectorAll('.osw').forEach(b=>{
+  b.setAttribute('aria-checked',String(b.dataset.orb===ORB));
+  b.addEventListener('click',e=>{e.stopPropagation();setOrb(b.dataset.orb)});
+  b.addEventListener('keydown',e=>{const all=[...b.parentNode.querySelectorAll('.osw')],i=all.indexOf(b);
+    const n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
+    if(n){e.preventDefault();const nb=all[(i+n+all.length)%all.length];nb.focus();setOrb(nb.dataset.orb)}});
+});
+/* the picker shows on the welcome screen and steps aside while you talk or sign in */
+new MutationObserver(()=>{$('orbPick').hidden=$('inviteSub').hidden}).observe($('inviteSub'),{attributes:true,attributeFilter:['hidden']});
 const ease=(cur,to,k)=>cur+(to-cur)*k;
 function frame(ms){
   const t=ms/1000*slow*(window.__calm?.4:1),c=W/2,s=G.state,now=performance.now();
   ctx.clearRect(0,0,W,W);
+  {const to=ORBS[ORB].rgb;for(let k=0;k<3;k++)col[k]=ease(col[k],to[k],.06);MINT=col.map(Math.round).join(',')}
+  G.sty=ease(G.sty,1,.02);
+  /* the color's own motion is strongest at rest and softens while it listens or works */
+  const sw=G.sty*(s==='idle'?1:s==='done'?.5:s==='listening'?.3:.2);
+  const hbp=t%1.4,beat=ORB==='red'?(Math.exp(-(((hbp-.1)/.07)**2))+.55*Math.exp(-(((hbp-.36)/.07)**2)))*sw:0;
+  const sway=ORB==='yellow'?.38*Math.sin(t*.45)*sw:0;
   /* Wake-up: the orb gathers itself as the page loads, about two seconds, once per visit.
      Purely a drawing effect — it delays nothing and the page is usable throughout. */
   if(!G.bootAt)G.bootAt=ms;
@@ -924,11 +971,11 @@ function frame(ms){
   const sx=1+G.sq,sy=1-G.sq*.9;
   const morphOn=s==='done'&&G.doneAt>=0&&t-G.doneAt>.75;
   G.morph+=((morphOn?1:0)-G.morph)*.05;G.amp*=.94;G.wake*=.95;G.happy*=.975;G.poke*=.9;
-  const glow=.2+G.wake*.25+G.near*.08+G.amp*.06+(1-G.boot)*.28;
+  const glow=.2+G.wake*.25+G.near*.08+G.amp*.06+(1-G.boot)*.28+beat*.12;
   const g=ctx.createRadialGradient(c,c,R*.2,c,c,R*1.5);
   g.addColorStop(0,`rgba(${MINT},${glow})`);g.addColorStop(1,`rgba(${MINT},0)`);
   ctx.fillStyle=g;ctx.fillRect(0,0,W,W);
-  const spin=(s==='working'?.9:s==='searching'?.5:resting?.1:.18)*(1+(1-G.boot)*2.4);
+  const spin=(s==='working'?.9:s==='searching'?.5:resting?.1:.18)*(1+(1-G.boot)*2.4)*(1+(ORBS[ORB].spin-1)*sw);
   const breathe=(1+Math.sin(t*(resting?.9:1.3))*.025)*(1+G.wake*.06+G.near*.025);
   const scan=(t*2.2)%(Math.PI*2);
   G.look.x+=(G.want.x-G.look.x)*.08;G.look.y+=(G.want.y-G.look.y)*.08;
@@ -938,13 +985,21 @@ function frame(ms){
     const a=t*spin*(s==='working'?(1+p.band*.35):1);
     let x=p.x*Math.cos(a)-p.z*Math.sin(a),z=p.x*Math.sin(a)+p.z*Math.cos(a),y=p.y;
     if(s==='working'){const tl=.5*(p.band-1.5),yy=y*Math.cos(tl)-z*Math.sin(tl);z=y*Math.sin(tl)+z*Math.cos(tl);y=yy}
+    if(sway){const yy=y*Math.cos(sway)-z*Math.sin(sway);z=y*Math.sin(sway)+z*Math.cos(sway);y=yy}
     let rr=breathe*(.52+.48*G.boot);
+    let tide=0;
+    if(ORB==='blue'&&sw>.01){tide=Math.sin(p.lat*5-t*2.1);rr+=.045*tide*sw}
+    if(beat)rr+=.065*beat;
     if(s==='listening')rr+=(.035+G.amp*.075)*Math.sin(p.lat*7-t*7);
     let px=c+leanX+x*R*rr*sx,py=c+leanY+y*R*rr*sy;const m=G.morph;
     if(G.poke>.02){const dx=px-pkx,dy=py-pky,d=Math.hypot(dx,dy)||1;
       if(d<pr){const f=G.poke*(1-d/pr)*R*.14*(.6+p.seed*.8);px+=dx/d*f;py+=dy/d*f}}
     if(m>.001){px=px*(1-m)+(c+p.lx*R)*m;py=py*(1-m)+(c+p.ly*R+Math.sin(t*2+p.seed*6)*2)*m;z=z*(1-m)+.6*m}
     const depth=(z+1)/2;let alpha=.12+depth*.78+G.near*.05,sz=.6+depth*1.9;
+    if(tide)alpha*=1+.3*Math.max(0,tide)*sw-.15*sw;
+    if(beat){alpha+=.25*beat;sz+=.5*beat}
+    if(ORB==='yellow'&&sw>.01){alpha*=1-.45*sw*(.5+.5*Math.sin(t*3.2+p.seed*40));
+      if(Math.sin(t*1.7+p.seed*90)>.985){alpha=1;sz+=1.4*sw}}
     if(waking){                                 /* each dot drifts in from its own direction */
       const sc=(1-G.boot)*R*.55*(.35+p.seed);
       px+=Math.cos(p.seed*6.283)*sc;py+=Math.sin(p.seed*6.283)*sc;
@@ -968,7 +1023,7 @@ function frame(ms){
   G.eyeH=ease(G.eyeH,tH,.12);G.eyeW=ease(G.eyeW,tW,.12);G.eyeX=ease(G.eyeX,tX,.12);G.tilt=ease(G.tilt,tTilt,.08);G.lift=ease(G.lift,G.near*.6+(s==='listening'?.4:0),.1);
   const face=(1-G.morph)*Math.max(0,Math.min(1,(G.boot-.45)/.3));
   if(face>.05){
-    ctx.save();ctx.globalAlpha=face;ctx.shadowColor='#2ee8b5';ctx.shadowBlur=18+G.near*6;ctx.fillStyle='#effcf8';ctx.strokeStyle='#effcf8';
+    ctx.save();ctx.globalAlpha=face;ctx.shadowColor=ACC;ctx.shadowBlur=18+G.near*6;ctx.fillStyle='#effcf8';ctx.strokeStyle='#effcf8';
     const fx=c+leanX*1.6,fy=c+leanY*1.6;
     ctx.translate(fx,fy);ctx.rotate(G.tilt);ctx.scale(sx,sy);
     const ex=R*.27*G.eyeX,ey=-R*.04-G.lift*R*.03,ew=R*.1*G.eyeW,eh=R*.24;
@@ -1002,7 +1057,7 @@ function drawMini(t){
     const rr=1+Math.sin(t*1.3)*.025+(s==='listening'?.06*Math.sin(p.lat*7-t*7):0),dep=(z+1)/2;
     mx.fillStyle=`rgba(${MINT},${.15+dep*.75})`;mx.beginPath();mx.arc(c+x*r*rr,c+p.y*r*rr,.5+dep*1.1,0,6.283);mx.fill()}
   const busy=s==='working'||s==='searching',lx=busy?Math.sin(t*1.5)*.6:0;
-  mx.save();mx.shadowColor='#2ee8b5';mx.shadowBlur=10;mx.fillStyle='#effcf8';
+  mx.save();mx.shadowColor=ACC;mx.shadowBlur=10;mx.fillStyle='#effcf8';
   for(const sx of[-1,1]){const h=Math.max(1.5,r*.24*G.blink);mx.beginPath();mx.roundRect(c+sx*r*.27+lx*r*.1-r*.05,c-r*.04-(busy?r*.04:0)-h/2,r*.1,h,r*.05);mx.fill()}
   mx.restore();
 }
