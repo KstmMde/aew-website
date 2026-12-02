@@ -940,7 +940,8 @@ document.querySelectorAll('.osw').forEach(b=>{
     if(n){e.preventDefault();const nb=all[(i+n+all.length)%all.length];nb.focus();setOrb(nb.dataset.orb)}});
 });
 /* the picker shows on the welcome screen and steps aside while you talk or sign in */
-new MutationObserver(()=>{$('orbPick').hidden=$('inviteSub').hidden}).observe($('inviteSub'),{attributes:true,attributeFilter:['hidden']});
+const syncPick=()=>{$('orbPick').hidden=$('inviteSub').hidden};syncPick();
+new MutationObserver(syncPick).observe($('inviteSub'),{attributes:true,attributeFilter:['hidden']});
 const ease=(cur,to,k)=>cur+(to-cur)*k;
 function frame(ms){
   const t=ms/1000*slow*(window.__calm?.4:1),c=W/2,s=G.state,now=performance.now();
