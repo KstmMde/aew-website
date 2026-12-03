@@ -873,11 +873,7 @@ body.dv-open{overflow:hidden}
     <div class="meter" hidden><div class="top"><span></span><span id="useTxt"></span></div><div class="bar"><i id="useBar"></i></div>
       <span class="note" id="useNote"></span></div>
     <div id="todayWrap" hidden><h4>Today</h4><div class="feed" id="today"></div></div>
-    <h4>Yesterday</h4>
-    <div class="feed">
-      <div class="ev ok"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><b>Follow up on past-due invoices<span class="sample">sample</span></b><span>Sent 4 friendly reminders, 2 already paid</span><time>4:12 pm</time></div></div>
-      <div class="ev ok"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></div><div><b>Summarize this week’s orders<span class="sample">sample</span></b><span>Delivered a one-page summary to your inbox</span><time>9:40 am</time></div></div>
-    </div>
+    <p class="note" id="actEmpty">Work you hand off shows up here.</p>
   </div>
   <div class="tabpane" data-pane="bound" hidden>
     <h4>What it can touch</h4>
@@ -955,7 +951,7 @@ const ICON_RUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>';
 const clockTime=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLowerCase();
 function feedItem(title){
-  $('todayWrap').hidden=false;
+  $('todayWrap').hidden=false;{const e=$('actEmpty');if(e)e.hidden=true}
   const d=document.createElement('div');d.className='ev running';
   d.innerHTML=`<div class="ic">${ICON_RUN}</div><div><b></b><span>Reading your task</span><time>${clockTime()}</time></div>`;
   d.querySelector('b').textContent=title;$('today').prepend(d);{const c=$('empCount');c.textContent=String(+c.textContent+1);c.hidden=emp.classList.contains('open')}
