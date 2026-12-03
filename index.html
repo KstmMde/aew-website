@@ -91,7 +91,7 @@ body{transition:background-color .6s ease,color .6s ease}
   gap:6px;padding:6px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
   background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(10px)}
 #home>.orbpick .osw{width:16px;height:16px;border-width:0;box-shadow:none;position:relative}
-#home>.orbpick .osw::before{content:"";position:absolute;inset:-12px}             /* 40px tap target around a small dot */
+#home>.orbpick .osw::before{content:"";position:absolute;inset:-12px -3px}       /* a taller tap target that stops before the next dot */
 #home>.orbpick .osw[aria-checked="true"]{width:34px;border-radius:999px;transform:none;box-shadow:0 0 12px -2px var(--c);
   background:var(--c)}
 #home>.orbpick .osw:hover{transform:scale(1.15)}
