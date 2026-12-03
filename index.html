@@ -64,11 +64,12 @@ body{transition:background-color .6s ease,color .6s ease}
 .line{position:relative}
 /* the welcome floats over the line's spot, so it takes no room once it has gone */
 .line .hello{position:absolute;left:50%;top:50%;width:min(92vw,720px);translate:-50% -50%}
-.hello{margin:0;font:300 clamp(20px,3.2vw,28px)/1.25 var(--body);color:var(--mist);letter-spacing:-.01em;opacity:0;pointer-events:none;
+.hello{margin:0;font:300 clamp(14px,1.8vw,16px)/1.35 var(--body);color:color-mix(in srgb,var(--mint) 70%,var(--cloud));letter-spacing:-.01em;opacity:0;pointer-events:none;
   animation:hello 3.1s cubic-bezier(.2,.7,.2,1) .35s both}
-.hello b{display:block;font:300 clamp(36px,6.4vw,62px)/1.04 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:12ch;margin-inline:auto;color:var(--cloud);margin-top:6px;
-  background:linear-gradient(100deg,var(--cloud) 30%,var(--mint) 50%,var(--cloud) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:sheen 2.4s ease .6s both}
+/* the welcome speaks in the same soft glowing hue and size as the line it hands over to */
+.hello b{display:block;font:400 clamp(18px,2.6vw,24px)/1.3 var(--display);letter-spacing:-.01em;margin-top:4px;
+  color:color-mix(in srgb,var(--mint) 45%,var(--cloud));
+  text-shadow:0 0 18px color-mix(in srgb,var(--mint) 70%,transparent),0 0 4px color-mix(in srgb,var(--mint) 50%,transparent)}
 @keyframes hello{0%{opacity:0;transform:translateY(10px);filter:blur(6px)}18%{opacity:1;transform:none;filter:none}74%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 /* the second message: the job prompt, same fade, right after the welcome */
