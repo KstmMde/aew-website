@@ -80,6 +80,7 @@ body{transition:background-color .6s ease,color .6s ease}
   text-shadow:0 0 18px color-mix(in srgb,var(--mint) 70%,transparent),0 0 4px color-mix(in srgb,var(--mint) 50%,transparent)}
 .invite.glow span{display:block;margin-top:6px;font:300 clamp(14px,1.8vw,16px)/1.35 var(--body);color:color-mix(in srgb,var(--mint) 70%,var(--cloud))}
 .line .invite.glow{animation:inviteIn .9s ease 6.8s both,glow 3.4s ease-in-out 7.7s infinite}
+#invite.greetout{opacity:0;transition:opacity .9s ease}
 .no-hello .line .invite.glow{animation:inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite}
 @keyframes glow{50%{opacity:.55;text-shadow:0 0 6px color-mix(in srgb,var(--mint) 35%,transparent)}}
 @keyframes inviteIn{from{opacity:0;transform:translateY(8px)}}
@@ -1475,9 +1476,16 @@ function showSignin(){$('invite').hidden=true;$('inviteSub').hidden=true;$('type
 let activatedVia='';
 /* No task without a signed-in account: keep what they wrote and open sign-in. It comes back after they sign in. */
 function needSignin(t){if(activated)return false;if(t)pendingTask=t;$('composer').hidden=true;home.classList.remove('chatting');showSignin();return true}
+/* the signed-in welcome greets you, fades away after a few seconds, and the glowing reminder takes its place */
+let greetT=0;
+function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remove('greetout');iv.style.animation='none';
+  greetT=setTimeout(()=>{iv.classList.add('greetout');
+    greetT=setTimeout(()=>{if(!activated)return;iv.classList.remove('greetout');iv.classList.add('glow');
+      iv.innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';
+      iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000)}
 function activate(via){
   activated=true;activatedVia=via||'';syncAcct();if(pendingTask){const t=pendingTask;pendingTask='';setTimeout(()=>{task.value=t;toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
-  $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;
+  $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;greetFade();
   $('inviteSub').textContent='Tap me to talk, or type it below. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
   setStatus(via?`Activated with ${via}`:'Activated','idle');
 }
@@ -1883,7 +1891,7 @@ $('exportBtn').addEventListener('click',()=>{$('dataNote').textContent='Exports 
 let eraseArm=false;$('eraseBtn').addEventListener('click',()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';$('dataNote').textContent='This clears what it learned about you. Your plan stays.';setTimeout(()=>{eraseArm=false;$('eraseBtn').textContent='Erase'},4000);return}
   eraseArm=false;$('eraseBtn').textContent='Erase';libItems.length=0;drawLib();$('dataNote').textContent='Erased. Your AI Employee starts fresh.'});
 $('logout').addEventListener('click',()=>{fetch('/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});activated=false;activatedVia='';syncAcct();setModal('setModal',false);go('');
-  $('invite').classList.add('glow');$('invite').innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
+  clearTimeout(greetT);$('invite').classList.remove('greetout');$('invite').style.animation='';$('invite').classList.add('glow');$('invite').innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
   panel.hidden=true;home.classList.remove('talking');$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;$('signin').hidden=true;$('composer').hidden=true;home.classList.remove('chatting');thread.innerHTML='';setStatus('Signed out','idle')});
 $('copy2').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('mail2').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('mail2'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)});
 const _useTask=useTask;useTask=function(u){_useTask(u);$('setUse').textContent='';$('setBar').style.width=Math.min(100,used/CAP*100)+'%'};
@@ -1906,7 +1914,7 @@ $('copy').addEventListener('click',async e=>{
     if(VOICE){const vr=$('vrow');if(vr)vr.hidden=false;
       [$('cspeak'),$('hspeak')].forEach(b=>{if(b){b.hidden=false;b.addEventListener('click',()=>setVoice(!voiceOn))}});
       let saved='1';try{saved=localStorage.getItem('aew_voice')||'1'}catch(_){}setVoice(saved==='1')}
-    if(me.name){const first=String(me.name).split(' ')[0];$('invite').classList.remove('glow');$('invite').innerHTML='';$('invite').append('Welcome, '+first+'. ');const sp=document.createElement('span');sp.textContent='Tell me the task in your own words.';$('invite').append(sp)}
+    if(me.name){const first=String(me.name).split(' ')[0];$('invite').classList.remove('glow');$('invite').innerHTML='';$('invite').append('Welcome, '+first+'. ');const sp=document.createElement('span');sp.textContent='Tell me the task in your own words.';$('invite').append(sp);greetFade()}
   }catch(_){}
 })();
 })();
