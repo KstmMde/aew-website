@@ -103,7 +103,7 @@ body{transition:background-color .6s ease,color .6s ease}
 /* the colors hide behind an arrow: closed shows only your color, the arrow brings the rest out */
 #home>.orbpick .oswset{display:flex;gap:6px;align-items:center}
 #home>.orbpick .ocaret{width:20px;height:20px;margin-left:8px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--mist);cursor:pointer;position:relative;transition:transform .3s}   /* sits clear of the last dot so its tap area cannot overlap it */
-#home>.orbpick .ocaret::before{content:"";position:absolute;inset:-10px}   /* keep this symmetric: the caret flips 180deg when open, which would mirror a lopsided one onto the last dot */
+#home>.orbpick .ocaret::before{content:"";position:absolute;inset:-10px -4px}   /* tall but narrow, so it cannot reach the last dot. Keep it symmetric: the caret flips 180deg when open, which would mirror a lopsided one straight back onto that dot */
 #home>.orbpick:not(.closed) .ocaret{transform:rotate(180deg)}
 #home>.orbpick.closed .osw:not([aria-checked="true"]){display:none}
 #home>.orbpick.closed .osw[aria-checked="true"]{width:16px;box-shadow:0 0 10px -2px var(--c)}
