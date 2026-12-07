@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#03100f">
 <script>/* Apply the visitor's saved orb color before the page paints, so there is no green flash. */
 try{if(sessionStorage.getItem('aew-hi'))document.documentElement.classList.add('no-hello');sessionStorage.setItem('aew-hi','1')}catch(e){}
-try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow:'#100d03'};if(c[o]){document.documentElement.dataset.orb=o;document.querySelector('meta[name="theme-color"]').content=c[o]}}catch(e){}</script>
+try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow:'#100d03',purple:'#0a0418',pink:'#130417'};if(c[o]){document.documentElement.dataset.orb=o;document.querySelector('meta[name="theme-color"]').content=c[o]}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Employee Workflow">
 <meta property="og:title" content="AI Employee Workflow">
@@ -41,6 +41,8 @@ try{var o=localStorage.getItem('aew-orb'),c={blue:'#030a14',red:'#120405',yellow
 :root[data-orb="blue"]{--ink:#030a14;--deep:#07182c;--line:#15365a;--mint:#4da3ff;--mist:#aac6e4;--cloud:#eef6ff}
 :root[data-orb="red"]{--ink:#120405;--deep:#230a0d;--line:#4c1a21;--mint:#ff5468;--mist:#e2b3b9;--cloud:#fff1f2}
 :root[data-orb="yellow"]{--ink:#100d03;--deep:#211b07;--line:#4a3d12;--mint:#ffd23f;--mist:#dfd4a9;--cloud:#fffbea}
+:root[data-orb="purple"]{--ink:#0a0418;--deep:#17082c;--line:#331659;--mint:#a86bff;--mist:#c9b3e8;--cloud:#f6f0ff}
+:root[data-orb="pink"]{--ink:#130417;--deep:#27082a;--line:#531a4f;--mint:#ff6bd6;--mist:#ecb3df;--cloud:#fff0fb}
 .orbpick{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
 .orbpick .olabel{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-right:2px}
 .osw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;
@@ -624,7 +626,7 @@ body.dv-open{overflow:hidden}
   <p class="hello h2" aria-hidden="true">Tell me the job you want completed <b>in your own words.</b></p>
   <p class="invite glow" id="invite">Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span></p></div>
   <p class="invite-sub" id="inviteSub">Your AI Employee starts working the moment you give it its first task.</p>
-  <div class="orbpick closed" id="orbPick"><span class="oswset" id="oswSet" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></span><button class="ocaret" id="oCaret" aria-label="Show orb colors" aria-expanded="false" aria-controls="oswSet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="orbpick closed" id="orbPick"><span class="oswset" id="oswSet" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button><button class="osw" role="radio" data-orb="purple" aria-checked="false" aria-label="Purple orb" title="Purple" style="--c:#a86bff"></button><button class="osw" role="radio" data-orb="pink" aria-checked="false" aria-label="Pink orb" title="Pink" style="--c:#ff6bd6"></button></span><button class="ocaret" id="oCaret" aria-label="Show orb colors" aria-expanded="false" aria-controls="oswSet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="sheet" id="signin" hidden>
     <h2>Activate your AI Employee</h2>
     <p>Sign in with an account you already use. It takes a few seconds.</p>
@@ -861,7 +863,7 @@ body.dv-open{overflow:hidden}
       <button class="pen" id="pen" aria-label="Change your orb color" aria-expanded="false" aria-controls="orbPick2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button></div>
     <h2>Your AI Employee</h2>
     <div class="live-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span id="empStatus">Here and ready</span></div>
-    <div class="orbpick" id="orbPick2" role="radiogroup" aria-label="Pick your orb" hidden><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button></div>
+    <div class="orbpick" id="orbPick2" role="radiogroup" aria-label="Pick your orb" hidden><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button><button class="osw" role="radio" data-orb="purple" aria-checked="false" aria-label="Purple orb" title="Purple" style="--c:#a86bff"></button><button class="osw" role="radio" data-orb="pink" aria-checked="false" aria-label="Pink orb" title="Pink" style="--c:#ff6bd6"></button></div>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="act" aria-label="Activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
@@ -994,12 +996,16 @@ addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),cx=b.left+
 cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect();G.sqV+=.05;G.poke=.8;G.pokeX=(e.clientX-b.left)/b.width;G.pokeY=(e.clientY-b.top)/b.height});
 /* ---------- Orb colors. Each one has its own motion on top of the shared moods:
    green turns and breathes (the original), blue rolls in slow tides, red has a heartbeat,
-   yellow sparkles and sways on a tilted spin. The pick tints the whole site and is remembered
+   yellow sparkles and sways on a tilted spin, purple twists like a slow vortex with light
+   running along the twist, pink gives every dot its own clock and tumbles irregularly.
+   The pick tints the whole site and is remembered
    on this device. ---------- */
 const ORBS={green:{rgb:[46,232,181],hex:'#2ee8b5',ink:'#03100f',spin:1},
   blue:{rgb:[77,163,255],hex:'#4da3ff',ink:'#030a14',spin:.65},
   red:{rgb:[255,84,104],hex:'#ff5468',ink:'#120405',spin:.85},
-  yellow:{rgb:[255,210,63],hex:'#ffd23f',ink:'#100d03',spin:1.45}};
+  yellow:{rgb:[255,210,63],hex:'#ffd23f',ink:'#100d03',spin:1.45},
+  purple:{rgb:[168,107,255],hex:'#a86bff',ink:'#0a0418',spin:.5},
+  pink:{rgb:[255,107,214],hex:'#ff6bd6',ink:'#130417',spin:1.15}};
 let ORB=ORBS[document.documentElement.dataset.orb]?document.documentElement.dataset.orb:'green';
 const col=ORBS[ORB].rgb.slice();let MINT=col.map(Math.round).join(','),ACC=ORBS[ORB].hex;
 G.sty=1;                                  /* how much of the color's own motion shows; eases back in after a switch */
@@ -1035,7 +1041,8 @@ function frame(ms){
   /* the color's own motion is strongest at rest and softens while it listens or works */
   const sw=G.sty*(s==='idle'?1:s==='done'?.5:s==='listening'?.3:.2);
   const hbp=t%1.4,beat=ORB==='red'?(Math.exp(-(((hbp-.1)/.07)**2))+.55*Math.exp(-(((hbp-.36)/.07)**2)))*sw:0;
-  const sway=ORB==='yellow'?.38*Math.sin(t*.45)*sw:0;
+  const sway=ORB==='yellow'?.38*Math.sin(t*.45)*sw:ORB==='pink'?.34*Math.sin(t*.33)*Math.cos(t*.17)*sw:0;
+  const swirl=ORB==='purple'?.62*(.6+.4*Math.sin(t*.28))*sw:0;   /* purple twists like a slow vortex */
   /* Wake-up: the orb gathers itself as the page loads, about two seconds, once per visit.
      Purely a drawing effect — it delays nothing and the page is usable throughout. */
   if(!G.bootAt)G.bootAt=ms;
@@ -1071,9 +1078,11 @@ function frame(ms){
     let x=p.x*Math.cos(a)-p.z*Math.sin(a),z=p.x*Math.sin(a)+p.z*Math.cos(a),y=p.y;
     if(s==='working'){const tl=.5*(p.band-1.5),yy=y*Math.cos(tl)-z*Math.sin(tl);z=y*Math.sin(tl)+z*Math.cos(tl);y=yy}
     if(sway){const yy=y*Math.cos(sway)-z*Math.sin(sway);z=y*Math.sin(sway)+z*Math.cos(sway);y=yy}
+    if(swirl){const tw=swirl*y;const xx=x*Math.cos(tw)-z*Math.sin(tw);z=x*Math.sin(tw)+z*Math.cos(tw);x=xx}
     let rr=breathe*(.52+.48*G.boot);
     let tide=0;
     if(ORB==='blue'&&sw>.01){tide=Math.sin(p.lat*5-t*2.1);rr+=.045*tide*sw}
+    if(ORB==='pink'&&sw>.01)rr+=.055*Math.sin(t*(1.1+p.seed*2.2)+p.seed*17)*sw;   /* every dot on its own clock */
     if(beat)rr+=.065*beat;
     if(s==='listening')rr+=(.035+G.amp*.075)*Math.sin(p.lat*7-t*7);
     let px=c+leanX+x*R*rr*sx,py=c+leanY+y*R*rr*sy;const m=G.morph;
@@ -1085,6 +1094,9 @@ function frame(ms){
     if(beat){alpha+=.25*beat;sz+=.5*beat}
     if(ORB==='yellow'&&sw>.01){alpha*=1-.45*sw*(.5+.5*Math.sin(t*3.2+p.seed*40));
       if(Math.sin(t*1.7+p.seed*90)>.985){alpha=1;sz+=1.4*sw}}
+    if(swirl)alpha*=1+.2*Math.sin(p.lat*3-t*.9)*sw;                       /* light runs along the twist */
+    if(ORB==='pink'&&sw>.01){const w=Math.sin(t*(1.1+p.seed*2.2)+p.seed*17);
+      alpha*=1+.3*w*sw;sz+=.55*sw*Math.max(0,Math.sin(t*(.8+p.seed*1.6)+p.seed*31))}
     if(waking){                                 /* each dot drifts in from its own direction */
       const sc=(1-G.boot)*R*.55*(.35+p.seed);
       px+=Math.cos(p.seed*6.283)*sc;py+=Math.sin(p.seed*6.283)*sc;
