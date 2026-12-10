@@ -1486,11 +1486,13 @@ let activatedVia='';
 function needSignin(t){if(activated)return false;if(t)pendingTask=t;$('composer').hidden=true;home.classList.remove('chatting');showSignin();return true}
 /* the signed-in welcome greets you, fades away after a few seconds, and the glowing reminder takes its place */
 let greetT=0;
-function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remove('greetout');iv.style.animation='none';
+/* while the two opening lines are still playing (first visit this tab), the welcome waits its turn so the words never stack */
+function introLeft(){try{if(document.documentElement.classList.contains('no-hello')||matchMedia('(prefers-reduced-motion: reduce)').matches)return 0}catch(_){}return Math.max(0,6800-performance.now())}
+function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remove('greetout');const wait=introLeft();iv.style.animation=wait?'inviteIn .9s ease '+Math.round(wait)+'ms both':'none';
   greetT=setTimeout(()=>{iv.classList.add('greetout');
     greetT=setTimeout(()=>{if(!activated)return;iv.classList.remove('greetout');iv.classList.add('glow');
       iv.innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';
-      iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000)}
+      iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000+wait)}
 function activate(via){
   activated=true;activatedVia=via||'';syncAcct();if(pendingTask){const t=pendingTask;pendingTask='';setTimeout(()=>{task.value=t;toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
   $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;greetFade();
