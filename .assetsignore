@@ -4,3 +4,10 @@
 node_modules
 .assetsignore
 *.md
+
+# Dec 10 2026: never publish config, secrets, worker source or migrations as downloadable files.
+.env*
+.dev.vars*
+wrangler.*
+src/
+*.sql

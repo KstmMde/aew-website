@@ -1483,7 +1483,7 @@ let activated=false;const CAP=100;let used=0;
 function showSignin(){$('invite').hidden=true;$('inviteSub').hidden=true;$('typeInstead').hidden=true;$('signin').hidden=false;G.wake=1;setStatus('Almost there','idle');}
 let activatedVia='';
 /* No task without a signed-in account: keep what they wrote and open sign-in. It comes back after they sign in. */
-function needSignin(t){if(activated)return false;if(t)pendingTask=t;$('composer').hidden=true;home.classList.remove('chatting');showSignin();return true}
+function needSignin(t,d){if(activated)return false;if(t)pendingTask=t;if(d)pendingDone=d;$('composer').hidden=true;home.classList.remove('chatting');showSignin();return true}
 /* the signed-in welcome greets you, fades away after a few seconds, and the glowing reminder takes its place */
 let greetT=0;
 /* while the two opening lines are still playing (first visit this tab), the welcome waits its turn so the words never stack */
@@ -1494,13 +1494,13 @@ function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remo
       iv.innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';
       iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000+wait)}
 function activate(via){
-  activated=true;activatedVia=via||'';syncAcct();if(pendingTask){const t=pendingTask;pendingTask='';setTimeout(()=>{task.value=t;toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
+  activated=true;activatedVia=via||'';resetVid();syncAcct();if(pendingTask){const t=pendingTask,d=pendingDone;pendingTask='';pendingDone='';setTimeout(()=>{task.value=t;if(d)doneBox.value=d;canSend();toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
   $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;greetFade();
   $('inviteSub').textContent='Tap me to talk, or type it below. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
   setStatus(via?`Activated with ${via}`:'Activated','idle');
 }
 document.querySelectorAll('[data-sso]').forEach(b=>b.addEventListener('click',()=>{
-  const prov=b.dataset.sso;try{if(pendingTask)sessionStorage.setItem('aew_pending',pendingTask)}catch(_){}
+  const prov=b.dataset.sso;try{if(pendingTask)sessionStorage.setItem('aew_pending',pendingTask);if(pendingDone)sessionStorage.setItem('aew_pending_done',pendingDone)}catch(_){}
   document.querySelectorAll('[data-sso]').forEach(x=>x.disabled=true);$('ssoNote').textContent='Taking you to '+prov+'…';
   location.href='/auth/'+prov.toLowerCase()+'/start'}));
 $('ssoCancel').addEventListener('click',()=>{$('signin').hidden=true;$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;setStatus('','idle')});
@@ -1609,14 +1609,15 @@ function sharpen(s){
   const when=(s.match(/\b((?:every|each)\s+(?:other\s+)?(?:day|morning|afternoon|evening|night|week|weekday|weekend|month|quarter|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday|hour)s?|daily|weekly|monthly|quarterly|yearly|nightly)\b/i)||[])[0];
   return {t,when};
 }
-send.addEventListener('click',()=>{stopDictate();const t=clean(task.value);if(!t)return;if(needSignin(t))return;if(awaiting){task.value='';const r=awaiting;awaiting=null;review.hidden=true;add('you',esc(t));r(t);return}
-  const dn=doneBox.value.trim();if(!dn){doneBox.focus();return}if(!guardSend(t+'\n\nWhat done looks like: '+dn,true))return;task.value='';doneBox.value='';runTask(t+'\n\nWhat done looks like: '+dn)});
+send.addEventListener('click',()=>{stopDictate();const t=clean(task.value);if(!t)return;if(needSignin(t,doneBox.value.trim()))return;if(awaiting){task.value='';const r=awaiting;awaiting=null;review.hidden=true;add('you',esc(t));r(t);return}
+  const dn=doneBox.value.trim();if(!dn){doneBox.focus();return}if(!guardSend(t+'\n\nWhat done looks like: '+dn,true))return;task.value='';doneBox.value='';runTask(t,{done:dn})});
 let busy=false,lastTask='',awaiting=null,CLOUD=false,VOICE=false,qaPending=null;
 const askUser=q=>new Promise(res=>{add('aew ask',`<small>Quick question</small>${q}`);say(q);setStatus('Waiting on you','idle');awaiting=res;showComposer();$('cmsg').focus()});
 async function runTask(text,opts={}){
   if(busy)return;busy=true;
+  const done=(opts.done||'').trim();
   openPanel('none');review.hidden=true;speak.hidden=true;
-  const files=attached.slice();if(!opts.silent)add('you',esc(text)+filesHTML());attached=[];renderFiles();addRecent(text);const sz=sizeOf(text);useTask(sz.u);const fi=feedItem(titleOf(sharpen(text).t));
+  const files=attached.slice();if(!opts.silent)add('you',esc(text)+(done?'<br><span class="note">What done looks like: '+esc(done)+'</span>':'')+filesHTML());attached=[];renderFiles();addRecent(text);const sz=sizeOf(text);useTask(sz.u);const fi=feedItem(titleOf(sharpen(text).t));
   const typing=add('aew','<span class="dots" aria-label="Typing"><i></i><i></i><i></i></span>');
   setStatus('Got it','working');
   await wait(900);
@@ -1631,7 +1632,7 @@ async function runTask(text,opts={}){
   const {t,when}=sharpen(text);
   if(!CLOUD)add('aew',`<small>Here’s what I heard</small>${esc(t)}${when&&!AEW_API?`<br><span class="note">Runs ${esc(when.toLowerCase())}. I’ll keep it on the schedule.</span>`:''}<br><span class="note">If that’s off, just tell me in your own words.</span>`);
   if(!CLOUD)await wait(pace);
-  if(AEW_API){await runReal(text,files,sz,fi);busy=false;showComposer();return}
+  if(AEW_API){await runReal(text,files,sz,fi,done);busy=false;showComposer();return}
   setStatus('Working it through','working');
   /* the working line: dots, what it's doing right now, a running clock, tap to see the steps */
   const card=add('aew work','<button class="workline" aria-expanded="false"><span class="spark" aria-hidden="true"><i></i><i></i><i></i></span><span class="doing">Reading your task</span><span class="secs">0s</span><span class="chev" aria-hidden="true">›</span></button><div class="detail" hidden><ul class="trail"></ul><button class="link" data-go="eduvolution">How does this work?</button></div>');
@@ -1662,8 +1663,12 @@ async function runTask(text,opts={}){
 const AEW_API=(()=>{let a=(document.querySelector('meta[name="aew-api"]')?.content||'').trim();
   try{const q=new URLSearchParams(location.search).get('api');if(q&&/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))a=q}catch(_){}
   return a.replace(/\/$/,'')})();
-const AEW_VID=(()=>{try{let v=localStorage.getItem('aew_vid');if(!/^[a-f0-9]{32}$/.test(v||'')){v=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('aew_vid',v)}return v}catch(_){return ''}})();
-async function runReal(text,files,sz,fi){
+/* Dec 10 2026: the visitor id counts anonymous use. It is never an identity, and it is cleared and made
+   fresh on sign-in and on sign-out, so a shared or handed-over phone never carries the last person's work. */
+const vidMake=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let AEW_VID=(()=>{try{let v=localStorage.getItem('aew_vid');if(!/^[a-f0-9]{32}$/.test(v||'')){v=vidMake();localStorage.setItem('aew_vid',v)}return v}catch(_){return ''}})();
+function resetVid(){try{localStorage.removeItem('aew_vid');const v=vidMake();localStorage.setItem('aew_vid',v);AEW_VID=v}catch(_){AEW_VID=''}}
+async function runReal(text,files,sz,fi,done=''){
   setStatus('Handing it over','working');
   const card=add('aew work','<button class="workline" aria-expanded="false"><span class="spark" aria-hidden="true"><i></i><i></i><i></i></span><span class="doing">Sending it over</span><span class="secs">0s</span><span class="chev" aria-hidden="true">›</span></button><div class="detail" hidden><ul class="trail"></ul></div>');
   const wl=card.querySelector('.workline'),det=card.querySelector('.detail'),doing=card.querySelector('.doing'),secs=card.querySelector('.secs'),trail=card.querySelector('.trail');
@@ -1677,9 +1682,9 @@ async function runReal(text,files,sz,fi){
   step('Sending it over');
   let id,token,qa=null;
   let cf_token='';try{cf_token=await getHumanToken()}catch(_){fail('I couldn’t confirm you’re a person. Refresh the page and try again.');return}
-  try{const fd=new FormData();fd.append('text',text);fd.append('cf_token',cf_token);if(AEW_VID)fd.append('visitor',AEW_VID);files.forEach(f=>fd.append('files',f,f.name));
+  try{const fd=new FormData();fd.append('text',text);if(done)fd.append('done',done);fd.append('cf_token',cf_token);if(AEW_VID)fd.append('visitor',AEW_VID);files.forEach(f=>fd.append('files',f,f.name));
     const r=await fetch('/auth/task',{method:'POST',body:fd});const d=await r.json().catch(()=>({}));
-    if(r.status===401&&d.signin){stop();card.classList.add('finished');doing.textContent='Needs sign-in';fi.sub('Needs sign-in');used=Math.max(0,used-sz.u);useTask(0);add('aew','<small>Your AI Employee</small>'+esc(d.error));activated=false;activatedVia='';syncAcct();needSignin(text.replace(/\n\nWhat done looks like: [\s\S]*$/,''));return}
+    if(r.status===401&&d.signin){stop();card.classList.add('finished');doing.textContent='Needs sign-in';fi.sub('Needs sign-in');used=Math.max(0,used-sz.u);useTask(0);add('aew','<small>Your AI Employee</small>'+esc(d.error));activated=false;activatedVia='';syncAcct();needSignin(text,done);return}
     if(!r.ok||!d.id)throw new Error(d.error||'I couldn’t reach your AI Employee.');id=d.id;token=d.token;if(d.flow==='qa'&&d.step)qa=d.step}
   catch(e){fail(e.message==='Failed to fetch'?'I couldn’t reach your AI Employee.':e.message);return}
   if(qa){clearInterval(clock);card.remove();await cloudFlow(id,token,qa,text,sz,fi);return}
@@ -1835,7 +1840,7 @@ async function converse(msg){
   for(const [re,ans,page] of REPLIES)if(re.test(low)){reply(ans,page?[['Tell me more',()=>go(page)]]:null);return}
   if(msg.split(/\s+/).length>=3&&!/\?\s*$/.test(msg)){
     const sz=sizeOf(msg);
-    reply(`Want me to take that on as a task?`,[['Yes, take it on',async()=>{const dn=(await askUser('What does done look like to you?')).trim();runTask(clean(msg)+'\n\nWhat done looks like: '+dn,{silent:true})},true],['Just talking',()=>reply('Got it, just talking. I’m here whenever you need something done.')]]);return}
+    reply(`Want me to take that on as a task?`,[['Yes, take it on',async()=>{const dn=(await askUser('What does done look like to you?')).trim();runTask(clean(msg),{silent:true,done:dn})},true],['Just talking',()=>reply('Got it, just talking. I’m here whenever you need something done.')]]);return}
   if(/\?\s*$/.test(msg)){reply('Good question. Once I’m connected to your work, I’ll answer from your own files and trusted sources, and show you where every answer came from.');return}
   reply('I’m here. Tell me what you need done, or ask me about any task.');
 }
@@ -1850,7 +1855,7 @@ cmsg.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preven
 $('newTask').addEventListener('click',()=>{awaiting=null;busy=false;go('');thread.innerHTML='';task.value='';
   panel.hidden=true;home.classList.remove('talking');$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;setStatus('','idle');
   if(matchMedia('(max-width:700px)').matches)setSide(false);G.happy=1});
-let pendingTask='';let handoffs=0;const libItems=[];
+let pendingTask='';let pendingDone='';let handoffs=0;const libItems=[];
 function syncAcct(){const lo=$('sideLogout');if(lo)lo.style.display=activated?'':'none';$('acctLine').textContent=activated?`Signed in with ${activatedVia||'your account'}`:'Not activated yet';$('acctBtn').textContent=activated?'Manage':'Activate'}
 function startTask(t){go('');setModal('setModal',false);if(!activated){pendingTask=t;showSignin();return}task.value=t;toReview('Here’s the task. Edit anything, then hand it off.')}
 document.querySelectorAll('[data-idea]').forEach(b=>b.addEventListener('click',()=>startTask(b.dataset.idea)));
@@ -1900,7 +1905,7 @@ document.querySelectorAll('[data-connect]').forEach(b=>b.addEventListener('click
 $('exportBtn').addEventListener('click',()=>{$('dataNote').textContent='Exports are coming soon. You’ll get everything in one file.'});
 let eraseArm=false;$('eraseBtn').addEventListener('click',()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';$('dataNote').textContent='This clears what it learned about you. Your plan stays.';setTimeout(()=>{eraseArm=false;$('eraseBtn').textContent='Erase'},4000);return}
   eraseArm=false;$('eraseBtn').textContent='Erase';libItems.length=0;drawLib();$('dataNote').textContent='Erased. Your AI Employee starts fresh.'});
-$('logout').addEventListener('click',()=>{fetch('/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});activated=false;activatedVia='';syncAcct();setModal('setModal',false);go('');
+$('logout').addEventListener('click',()=>{fetch('/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});activated=false;activatedVia='';resetVid();syncAcct();setModal('setModal',false);go('');
   clearTimeout(greetT);$('invite').classList.remove('greetout');$('invite').style.animation='';$('invite').classList.add('glow');$('invite').innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
   panel.hidden=true;home.classList.remove('talking');$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;$('signin').hidden=true;$('composer').hidden=true;home.classList.remove('chatting');thread.innerHTML='';setStatus('Signed out','idle')});
 $('copy2').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('mail2').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('mail2'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)});
@@ -1918,7 +1923,7 @@ $('copy').addEventListener('click',async e=>{
   if(h==='#signin-failed'){showSignin();$('ssoNote').textContent='Sign-in didn’t finish. Please try again.';return}
   try{const r=await fetch('/auth/me',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const me=await r.json();
     if(!me.signedIn)return;
-    try{const t=sessionStorage.getItem('aew_pending');if(t){pendingTask=t;sessionStorage.removeItem('aew_pending')}}catch(_){}
+    try{const t=sessionStorage.getItem('aew_pending');if(t){pendingTask=t;sessionStorage.removeItem('aew_pending')}const dn=sessionStorage.getItem('aew_pending_done');if(dn){pendingDone=dn;sessionStorage.removeItem('aew_pending_done')}}catch(_){}
     activate(me.provider||'Google');CLOUD=!!me.cloud;if(CLOUD)loadMyTasks();
     VOICE=!!me.voice&&voiceSupported();
     if(VOICE){const vr=$('vrow');if(vr)vr.hidden=false;
