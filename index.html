@@ -589,6 +589,45 @@ body.dv-open{overflow:hidden}
 .vtoggle svg{width:19px;height:19px}
 .vtoggle .vlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vtoggle.rec{border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+/* Eduvolution: three conversations (Dec 11 2026) */
+.edu{display:grid;gap:16px;max-width:760px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lane{display:grid;gap:4px;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(--cloud);cursor:pointer;font:inherit}
+.lane:hover{border-color:color-mix(in srgb,var(--mint) 50%,var(--line))}
+.lane[aria-selected="true"]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,var(--deep))}
+.lane .ln{font:700 19px var(--display)}
+.lane .lq{font-size:13.5px;color:var(--mist)}
+.lane .lv{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-top:4px}
+.convo{border:1px solid var(--line);border-radius:20px;background:var(--ink);padding:16px;display:grid;gap:12px}
+.ethread{display:grid;gap:10px;max-height:52vh;overflow:auto;padding:2px}
+.em{max-width:88%;padding:10px 14px;border-radius:16px;background:var(--deep);border:1px solid var(--line);font-size:15.5px;line-height:1.45;animation:rise .35s ease both;white-space:pre-wrap;overflow-wrap:anywhere}
+.em.you{justify-self:end;background:color-mix(in srgb,var(--warm) 13%,var(--deep));border-color:color-mix(in srgb,var(--warm) 30%,transparent)}
+.em.think{color:var(--mist);font-style:italic}
+.em .eact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.em .eact .btn{padding:7px 13px;font-size:13.5px}
+.echips{display:flex;flex-wrap:wrap;gap:8px}
+.echips button{font:500 13px var(--body);color:var(--cloud);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.echips button:hover{border-color:var(--mint)}
+.kept{white-space:normal;max-width:100%;width:100%}
+.kept h4{margin:0 0 8px;font:600 15px var(--display);color:var(--mint)}
+.kept ol{margin:0 0 8px;padding-left:20px;display:grid;gap:6px}
+.kept li span{display:block;color:var(--mist);font-size:13.5px}
+.kept p{margin:6px 0 0;color:var(--mist);font-size:14px}
+.studybar{display:flex;gap:8px}
+.studybar input,.ebar input{flex:1;min-width:0;background:var(--deep);border:1px solid var(--line);border-radius:999px;color:var(--cloud);font:16px var(--body);padding:11px 16px;outline:none}
+.studybar input:focus,.ebar input:focus{border-color:var(--mint)}
+.studynote{margin:-4px 4px 0;font-size:12px;color:color-mix(in srgb,var(--mist) 80%,transparent)}
+.ebar{display:flex;gap:8px;align-items:center}
+.evo{border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;background:color-mix(in srgb,var(--deep) 60%,transparent)}
+.evorow{display:grid;grid-template-columns:90px 1fr;gap:4px 12px;align-items:center}
+.evorow .bar{grid-column:1/-1}
+.learned summary{cursor:pointer;color:var(--mist);font-size:14px}
+.learned pre{white-space:pre-wrap;font:13.5px/1.5 var(--body);color:var(--cloud);margin:8px 0 0}
+.twinyou{font:500 13px var(--mono);letter-spacing:.06em;color:var(--mint);margin:-14px 0 18px}
+.lvl .face .ln1{font:700 18px var(--display);color:var(--mist)}
+.lvl.open{opacity:1;border-style:solid;border-color:var(--mint)}
+.lvl.open .face .ln1{color:var(--mint)}
+@media (max-width:640px){.lanes{gap:6px}.lane{padding:10px}.lane .lq{display:none}.lane .ln{font-size:16px}}
 </style>
 </head>
 <body>
@@ -697,14 +736,36 @@ body.dv-open{overflow:hidden}
 <article class="page" id="eduvolution" hidden>
   <a class="back" href="#">← Back to the globe</a>
   <div class="head">
-    <span class="eyebrow">Eduvolution (education + evolution)</span>
-    <h2>It learns your work. You learn how it got done.</h2>
-    <p>Eduvolution means education + evolution. Every task you hand off teaches your AI Employee how you work, and shows you the steps and sources behind the result. You both get sharper.</p>
+    <span class="eyebrow">Eduvolution</span>
+    <h2>Education + evolution = execution.</h2>
+    <p>It learns what you want it to learn, and works how you want it to work.</p>
   </div>
-  <div class="steps">
-    <div class="step"><span class="n">STAGE 1 · STUDY</span><h3>Say what you need</h3><p>Describe the task the way you'd tell a new hire. It plays it back sharper so you know it understood.</p></div>
-    <div class="step"><span class="n">STAGE 2 · EXECUTE</span><h3>Watch it work</h3><p>See its reasoning and where it looked, at a pace you can follow. Then the relief of “it's done.”</p></div>
-    <div class="step"><span class="n">STAGE 3 · EVOLVE</span><h3>Hand off more</h3><p>Each task builds on the last. One handoff becomes a routine, and the routine becomes your edge.</p></div>
+  <div class="edu">
+    <div class="lanes" role="tablist" aria-label="Eduvolution conversations">
+      <button class="lane" role="tab" data-lane="study" aria-selected="true"><span class="ln">Study</span><span class="lq">What should I learn?</span><span class="lv" data-lv="study">Level 0</span></button>
+      <button class="lane" role="tab" data-lane="execute" aria-selected="false"><span class="ln">Execute</span><span class="lq">What should I get done?</span><span class="lv" data-lv="execute">Level 0</span></button>
+      <button class="lane" role="tab" data-lane="evolve" aria-selected="false"><span class="ln">Evolve</span><span class="lq">What’s next?</span><span class="lv" data-lv="evolve">Level 0</span></button>
+    </div>
+    <div class="convo" role="tabpanel" aria-live="polite">
+      <div id="eduThread"></div>
+      <div class="studybar" id="studyBar">
+        <input id="eduSrc" list="eduSrcList" placeholder="Paste a link, or pick a source" aria-label="Paste a link, or pick a source" autocomplete="off">
+        <datalist id="eduSrcList"></datalist>
+        <button class="btn go" id="eduDeploy" type="button">Deploy</button>
+      </div>
+      <p class="studynote" id="studyNote">Free sources only: YouTube, Class Central, Coursera free courses, Alison, MIT OpenCourseWare, Khan Academy, Project Gutenberg, Internet Archive, Open Library and GitHub.</p>
+      <form class="ebar" id="eduForm" autocomplete="off">
+        <input id="eduIn" aria-label="Talk to your AI Employee" placeholder="What should I learn?">
+        <button type="submit" class="cbtn send" id="eduSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+    </div>
+    <div class="evo" id="evoPanel" hidden>
+      <div class="evorow"><b>Study</b><span class="sub" data-pg="study">0 sources studied</span><div class="bar"><i data-bar="study"></i></div></div>
+      <div class="evorow"><b>Execute</b><span class="sub" data-pg="execute">0 jobs finished</span><div class="bar"><i data-bar="execute"></i></div></div>
+      <div class="evorow"><b>Evolve</b><span class="sub" data-pg="evolve">0 routines</span><div class="bar"><i data-bar="evolve"></i></div></div>
+      <p class="sub" id="twinLine">Reach level 1 in all three to open the first layer of your Digital Twin.</p>
+      <details class="learned" id="learnedBox" hidden><summary>What it’s learned on the job</summary><pre id="learnedText"></pre></details>
+    </div>
   </div>
   <p class="quote">The knowledge of an MBA, <span>not the credentials.</span> The skill set, <span>not the certificates.</span></p>
 </article>
@@ -713,21 +774,22 @@ body.dv-open{overflow:hidden}
   <a class="back" href="#">← Back to the globe</a>
   <div class="head">
     <span class="eyebrow">Digital Twin</span>
-    <h2>Create another you. Earn as you go.</h2>
-    <p>Your AI Employee starts simple. As you work together it grows into your Digital Twin: your know-how, your standards, your voice.</p>
+    <h2>Another you, built from your best work.</h2>
+    <p>Every time you level up in Study, Execute and Evolve, your AI Employee opens another layer of your Digital Twin. Three layers, and it’s you, working.</p>
   </div>
+  <p class="twinyou" id="twinYou" hidden></p>
   <div class="ladder">
-    <div class="lvl"><div class="face"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" style="fill:var(--mint)" opacity=".85"/></svg></div><div><span class="tag">Day one</span><b>Your AI Employee</b><span>Takes tasks, shows its work, hands it back.</span></div></div>
-    <div class="lvl locked"><div class="face"><svg width="30" height="16" viewBox="0 0 60 32"><path d="M30 16c-6-8-12-12-18-12a12 12 0 0 0 0 24c6 0 12-4 18-12zm0 0c6 8 12 12 18 12a12 12 0 0 0 0-24c-6 0-12 4-18 12z" fill="none" stroke="#a9d9cc" stroke-width="3.5"/></svg></div><div><span class="tag">Earned</span><b>Your Digital Twin</b><span>Your Digital Twin AI Employee is working when you're not.</span></div></div>
+    <div class="lvl" data-layer="0"><div class="face"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" style="fill:var(--mint)" opacity=".85"/></svg></div><div><span class="tag">Day one</span><b>Your AI Employee</b><span>Takes your jobs, shows its work, hands it back.</span></div></div>
+    <div class="lvl locked" data-layer="1"><div class="face"><b class="ln1">1</b></div><div><span class="tag">Layer 1 · Study 3 · Execute 10 · Evolve 1</span><b>It knows your work</b><span>What it studied for you shows up in the jobs you hand it.</span></div></div>
+    <div class="lvl locked" data-layer="2"><div class="face"><b class="ln1">2</b></div><div><span class="tag">Layer 2 · Study 10 · Execute 30 · Evolve 3</span><b>It works your way</b><span>Your standards and your routines, run the way you run them.</span></div></div>
+    <div class="lvl locked" data-layer="3"><div class="face"><svg width="30" height="16" viewBox="0 0 60 32"><path d="M30 16c-6-8-12-12-18-12a12 12 0 0 0 0 24c6 0 12-4 18-12zm0 0c6 8 12 12 18 12a12 12 0 0 0 0-24c-6 0-12 4-18 12z" fill="none" style="stroke:var(--mist)" stroke-width="3.5"/></svg></div><div><span class="tag">Layer 3 · Study 25 · Execute 75 · Evolve 5</span><b>Your Digital Twin</b><span>Works when you’re not, ready for your approval when you wake. Yours to own.</span></div></div>
   </div>
+  <div class="row" style="margin-top:22px"><a class="btn go" href="#eduvolution">Level up in Eduvolution</a></div>
   <ul class="points">
-    <li>A few choices that matter, not a hundred settings.</li>
+    <li>Proof is in the work. Every layer is earned by jobs that got done, not by certificates.</li>
     <li>Your information stays yours. You decide what it learns.</li>
-    <li>It meets you where you already are.</li>
+    <li>Digital Twin features are rolling out. Your progress counts from today.</li>
   </ul>
-  <div class="channels">
-    <span class="live-c">Text · founding members</span><span class="live-c">Email · founding members</span><span class="live-c">Telegram · founding members</span>
-  </div>
 </article>
 
 <article class="page" id="pricing" hidden>
@@ -821,8 +883,8 @@ body.dv-open{overflow:hidden}
   <a class="back" href="#">← Back to the globe</a>
   <div class="head"><span class="eyebrow">Goals</span><h2>Goals</h2></div>
   <div class="tracking"><i></i>Tracking</div>
-  <div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Hand off my first task"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Hand off my first task</b><p>Your AI Employee is ready. Tap the orb and give it something real.</p></div></div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Reach Execute in Eduvolution"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Reach Execute in Eduvolution</b><p>10 handoffs moves you from Study to Execute. Learns from every job, so it works more like you over time.</p></div></div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Set up one recurring task"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Set up one recurring task</b><p>Say “every Friday…” or “each morning…” and it runs on its own.</p></div></div></div>
-  <div class="card" style="margin-top:20px;background:var(--deep)"><div class="top"><b>Eduvolution <span class="sub">(education + evolution)</span></b><span class="sub" id="eduStage">Study · 0 of 10 handoffs</span></div><div class="bar"><i id="eduBar"></i></div><span class="sub">Each handoff teaches it your work. Study, then Execute, then Evolve.</span></div>
+  <div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Hand off my first task"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Hand off my first task</b><p>Your AI Employee is ready. Tap the orb and give it something real.</p></div></div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Open the first layer of your Digital Twin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Open the first layer of your Digital Twin</b><p>Reach level 1 in Study, Execute and Evolve: study 3 sources, finish 10 jobs and set up 1 routine.</p></div></div><div class="goal"><button class="check" role="checkbox" aria-checked="false" aria-label="Set up one recurring task"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>Set up one recurring task</b><p>Say “every Friday…” or “each morning…” and it runs on its own.</p></div></div></div>
+  <div class="card" style="margin-top:20px;background:var(--deep)"><div class="top"><b>Eduvolution <span class="sub">(education + evolution)</span></b><span class="sub" id="eduStage">Digital Twin · 0 of 3 layers</span></div><div class="bar"><i id="eduBar"></i></div><span class="sub">Study, Execute and Evolve each level up. When all three reach the next level, another layer of your Digital Twin opens.</span></div>
   <h2 class="sect">Create a goal</h2>
   <div><button class="cat" data-goal="Revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16.5 7.5c0-1.9-2-3-4.5-3s-4.5 1.1-4.5 3 2 2.7 4.5 3.3 4.5 1.5 4.5 3.5-2 3-4.5 3-4.5-1.1-4.5-3"/></svg>Revenue<span>›</span></button><button class="cat" data-goal="Clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M16 4.6a3.5 3.5 0 0 1 0 6.8M21 20c-.5-2.4-1.8-3.9-3.5-4.6"/></svg>Clients<span>›</span></button><button class="cat" data-goal="Time back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time back<span>›</span></button><button class="cat" data-goal="Skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-8 13-8 16 0"/><path d="M12 4v6M9 7l3 3 3-3"/></svg>Skills<span>›</span></button></div>
 </article>
@@ -942,6 +1004,7 @@ function route(){
   document.querySelectorAll('.side a.item').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h&&!!h));
   document.querySelectorAll('.side a.item[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   if(matchMedia('(max-width:700px)').matches)setSide(false);
+  if(h==='eduvolution'||h==='twin'||h==='goals')setTimeout(()=>{try{eduLoad()}catch(_){}},0);
   scrollTo(0,0);
 }
 const side=$('side');
@@ -1510,7 +1573,7 @@ function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remo
       iv.innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';
       iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000+wait)}
 function activate(via){
-  activated=true;activatedVia=via||'';resetVid();syncAcct();if(pendingTask){const t=pendingTask,d=pendingDone;pendingTask='';pendingDone='';setTimeout(()=>{task.value=t;if(d)doneBox.value=d;canSend();toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
+  activated=true;activatedVia=via||'';resetVid();syncAcct();setTimeout(()=>{try{eduLoad(true)}catch(_){}},0);if(pendingTask){const t=pendingTask,d=pendingDone;pendingTask='';pendingDone='';setTimeout(()=>{task.value=t;if(d)doneBox.value=d;canSend();toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
   $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;greetFade();
   $('inviteSub').textContent='Tap me to talk, or type it below. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
   setStatus(via?`Activated with ${via}`:'Activated','idle');
@@ -1836,8 +1899,8 @@ cmsg.addEventListener('input',()=>$('csend').disabled=!cmsg.value.trim());
 $('cmic').addEventListener('click',()=>{if(awaiting||qaPending){dictate(cmsg,$('cmic'),()=>$('csend').disabled=!cmsg.value.trim());return}if(busy)return;startListen()});
 const REPLIES=[
   [/\b(cost|price|pricing|how much|charge)\b/i,'Right now there are 10 founding spots: 4 weeks, the first 3 free. Full plans are coming soon.','pricing'],
-  [/\b(twin|digital twin)\b/i,'Your Digital Twin is what I grow into as we work together: your know-how, your standards, your voice. You earn it over time.','twin'],
-  [/\b(eduvolution|learn|teach)\b/i,'That’s Eduvolution: education + evolution. Every task teaches me how you work, and shows you how it got done. Study, then Execute, then Evolve.','eduvolution'],
+  [/\b(twin|digital twin)\b/i,'Your Digital Twin opens in three layers as you level up in Study, Execute and Evolve. It’s earned by work that gets done, not by certificates.','twin'],
+  [/\b(eduvolution|learn|teach)\b/i,'That’s Eduvolution: education plus evolution equals execution. Three conversations, Study, Execute and Evolve. I learn what you want me to learn, and work how you want me to work.','eduvolution'],
   [/\b(data|privacy|private|my information)\b/i,'Your information stays yours. You can see it, export it, or erase it any time in Settings, under Data controls.',null]];
 function reply(html,choices){const m=add('aew',`<small>Your AI Employee</small>${html}`);
   say(m.textContent.replace(/^Your AI Employee/,''));
@@ -1901,9 +1964,106 @@ document.querySelectorAll('[data-lib]').forEach(b=>b.addEventListener('click',()
 drawLib();
 function recordDone(title,text){handoffs++;
   libItems.unshift({title,sub:/summary|report|list/i.test(text)?'Report · ready for your OK':'Document · ready for your OK',kind:/summary|report|list/i.test(text)?'rep':'doc',time:clockTime()});drawLib();
-  const st=handoffs>=25?'Evolve':handoffs>=10?'Execute':'Study',goal=st==='Study'?10:st==='Execute'?25:25;
-  $('eduStage').textContent=`${st} · ${handoffs} of ${goal} handoffs`;$('eduBar').style.width=Math.min(100,handoffs/goal*100)+'%';
+  if(activated)setTimeout(()=>{try{eduLoad(true)}catch(_){}},4000);
   const first=document.querySelector('.goal .check');if(first)first.setAttribute('aria-checked','true');}
+/* ---------- Eduvolution: Study, Execute, Evolve as three conversations (Dec 11 2026) ---------- */
+const EDU={lane:'study',state:null,busy:false,goal:'',loaded:0,threads:{},
+  open:{study:'What should I learn? Tell me a skill for your work, or paste a link from a free source and press Deploy. I’ll study it and keep only what fits your work.',
+        execute:'What should I get done? Tell me the job, and I’ll put what I’ve studied to work on it.',
+        evolve:'What’s next? Here’s where you stand. Each time all three reach the next level, another layer of your Digital Twin opens.'},
+  ph:{study:'What should I learn?',execute:'What should I get done?',evolve:'What’s next?'}};
+const EDU_SRC_FALLBACK=[['youtube','YouTube'],['classcentral','Class Central'],['coursera','Coursera (free courses)'],['alison','Alison'],['mitocw','MIT OpenCourseWare'],['khan','Khan Academy'],['gutenberg','Project Gutenberg (free books)'],['archive','Internet Archive (free library)'],['openlibrary','Open Library'],['github','GitHub']];
+function eduSources(){const s=EDU.state&&EDU.state.sources;return s&&s.length?s.map(x=>[x.key,x.name]):EDU_SRC_FALLBACK}
+function eduFillSources(){const d=$('eduSrcList');if(!d)return;d.innerHTML='';eduSources().forEach(([k,n])=>{const o=document.createElement('option');o.value=n;d.appendChild(o)})}
+function eduThread(l){if(!EDU.threads[l]){const d=document.createElement('div');d.className='ethread';d.dataset.lane=l;$('eduThread').appendChild(d);EDU.threads[l]=d;eduSay(l,EDU.open[l])}return EDU.threads[l]}
+function eduMsg(l,cls,text){const t=eduThread(l),m=document.createElement('div');m.className='em'+(cls?' '+cls:'');if(text!=null)m.textContent=text;t.appendChild(m);t.scrollTop=t.scrollHeight;return m}
+function eduSay(l,text){return eduMsg(l,'',text)}
+function eduBtn(label,fn,go){const b=document.createElement('button');b.type='button';b.className='btn'+(go?' go':'');b.textContent=label;b.addEventListener('click',fn);return b}
+function eduLane(l){EDU.lane=l;document.querySelectorAll('.lane').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lane===l)));
+  eduThread(l);Object.entries(EDU.threads).forEach(([k,d])=>d.hidden=k!==l);
+  $('studyBar').hidden=l!=='study';$('studyNote').hidden=l!=='study';$('evoPanel').hidden=l!=='evolve';
+  $('eduIn').placeholder=EDU.ph[l];eduCan()}
+function eduCan(){$('eduSend').disabled=EDU.busy||!$('eduIn').value.trim();$('eduDeploy').disabled=EDU.busy}
+function eduSignin(t,d){go('');if(t)pendingTask=t;if(d)pendingDone=d;showSignin()}
+async function eduApi(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)}:{credentials:'same-origin',cache:'no-store'});
+  const d=await r.json().catch(()=>({}));return {ok:r.ok,status:r.status,d}}
+function eduLevelText(p){return 'Level '+p.level}
+function eduProgress(p){if(!p||!p.lanes)return;const L=p.lanes;
+  const label={study:n=>n+' '+(n===1?'source':'sources')+' studied',execute:n=>n+' '+(n===1?'job':'jobs')+' finished',evolve:n=>n+' '+(n===1?'routine':'routines')};
+  ['study','execute','evolve'].forEach(k=>{const x=L[k];if(!x)return;
+    document.querySelectorAll('[data-lv="'+k+'"]').forEach(e=>e.textContent=eduLevelText(x));
+    const pg=document.querySelector('[data-pg="'+k+'"]');if(pg)pg.textContent=label[k](x.count)+(x.next?' · '+x.next+' for level '+(x.level+1):' · top level');
+    const prev=x.level?((EDU.state&&EDU.state.levels&&EDU.state.levels[k]&&EDU.state.levels[k][x.level-1])||0):0;
+    const bar=document.querySelector('[data-bar="'+k+'"]');if(bar)bar.style.width=(x.next?Math.max(0,Math.min(100,(x.count-prev)/(x.next-prev)*100)):100)+'%'});
+  const tw=p.twin||0,max=p.twinMax||3;
+  $('twinLine').textContent=tw>=max?'All three layers of your Digital Twin are open.':'Digital Twin: '+tw+' of '+max+' layers open. Reach level '+(tw+1)+' in all three to open the next one.';
+  document.querySelectorAll('#twin .lvl[data-layer]').forEach(e=>{const n=+e.dataset.layer;e.classList.toggle('locked',n>tw);e.classList.toggle('open',n>0&&n<=tw)});
+  const you=$('twinYou');if(you){you.hidden=false;you.textContent='You: '+tw+' of '+max+' layers open'}
+  const st=$('eduStage'),bar=$('eduBar');if(st)st.textContent='Digital Twin · '+tw+' of '+max+' layers';
+  if(bar){const parts=['study','execute','evolve'].map(k=>{const x=L[k];if(!x||!x.next)return 1;const prev=x.level?((EDU.state&&EDU.state.levels&&EDU.state.levels[k][x.level-1])||0):0;return x.level>tw?1:Math.max(0,Math.min(1,(x.count-prev)/(x.next-prev)))});bar.style.width=(tw>=max?100:Math.round(parts.reduce((a,b)=>a+b,0)/3*100))+'%'}
+  const g=document.querySelector('.goal .check[aria-label="Open the first layer of your Digital Twin"]');if(g)g.setAttribute('aria-checked',String(tw>=1))}
+async function eduLoad(force){if(!force&&Date.now()-EDU.loaded<15000)return;EDU.loaded=Date.now();
+  try{const {ok,d}=await eduApi('/auth/edu/state');if(!ok||!d)return;if(d.off){EDU.state={off:true};return}EDU.state=d;eduFillSources();
+    if(d.progress)eduProgress(d.progress);
+    else if(!d.signedIn){const z=k=>({level:0,count:0,next:(d.levels&&d.levels[k]&&d.levels[k][0])||null});eduProgress({lanes:{study:z('study'),execute:z('execute'),evolve:z('evolve')},twin:0,twinMax:3});const y=$('twinYou');if(y)y.hidden=true;EDU.shownPast=0;EDU.shownRt=0}
+    const lb=$('learnedBox');if(lb){lb.hidden=!d.onJob;$('learnedText').textContent=d.onJob||''}
+    if(d.signedIn&&d.studies&&d.studies.length&&!EDU.shownPast){EDU.shownPast=1;const s=d.studies[0];eduSay('study','Last thing I studied for you: '+(s.title||'a source')+'. I kept '+s.kept.length+' '+(s.kept.length===1?'lesson':'lessons')+(s.next?'. Next up, I’d suggest: '+s.next:'.'))}
+    if(d.signedIn&&d.routines&&d.routines.length&&!EDU.shownRt){EDU.shownRt=1;eduSay('evolve','Your routines: '+d.routines.map(r=>r.title+(r.when?' ('+r.when+')':'')).join('; ')+'.')}
+  }catch(_){}}
+function eduHand(t,d){go('');if(!activated){eduSignin(t,d);return}task.value=t;doneBox.value=d||'';canSend();toReview(d?'Here’s the job from Eduvolution. Edit anything, then hand it off.':'Here’s the job from Eduvolution. Add what done looks like, then hand it off.')}
+function eduKept(l,r){const m=eduMsg(l,'kept');const h=document.createElement('h4');h.textContent='Here’s what I kept and why';m.appendChild(h);
+  const src=document.createElement('p');src.style.marginTop='0';
+  if(r.url&&/^https:\/\//.test(r.url)){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.title||r.url;a.style.color='var(--cloud)';src.append('From ',a)}else src.textContent='From '+(r.title||'your source');
+  if(r.read==='no_transcript')src.append(' (no captions to read, so I studied what’s public about it)');m.appendChild(src);
+  const ol=document.createElement('ol');(r.kept||[]).forEach(k=>{const li=document.createElement('li');li.textContent=k.lesson;const w=document.createElement('span');w.textContent=k.why;li.appendChild(w);ol.appendChild(li)});m.appendChild(ol);
+  if(r.skipped){const p=document.createElement('p');p.textContent='Left out: '+r.skipped;m.appendChild(p)}
+  if(r.next){const p=document.createElement('p');p.textContent='Next worth studying: '+r.next;m.appendChild(p)}
+  const act=document.createElement('div');act.className='eact';
+  if(r.tryJob)act.appendChild(eduBtn('Put it to work',()=>{eduLane('execute');eduSend('Help me do this: '+r.tryJob)},true));
+  if(r.next)act.appendChild(eduBtn('Study that next',()=>{EDU.goal=r.next;$('eduSrc').focus();eduSay('study','Paste a link for that, or pick a source and press Deploy.')}));
+  if(act.children.length)m.appendChild(act);eduThread(l).scrollTop=1e9}
+async function eduSend(text){text=(text||'').trim();if(!text||EDU.busy)return;const l=EDU.lane;
+  if(!activated){eduMsg(l,'you',text);eduSay(l,'Sign in first, and I’ll pick this up with you.');setTimeout(()=>eduSignin(),700);return}
+  $('eduIn').value='';eduMsg(l,'you',text);EDU.busy=true;eduCan();const th=eduMsg(l,'think','Thinking…');
+  try{const {ok,status,d}=await eduApi('/auth/edu/chat',{lane:l,text});th.remove();
+    if(status===401){activated=false;eduSay(l,'Your sign-in ran out. Sign in again and we’ll carry on.');setTimeout(()=>eduSignin(),700);return}
+    if(!ok){eduSay(l,d.error||'I couldn’t answer just now. Try again in a minute.');return}
+    const m=eduSay(l,d.reply);
+    if(d.study&&d.study.goal){EDU.goal=d.study.goal;const nm=(eduSources().find(([k])=>k===d.study.source)||[])[1]||'';
+      const act=document.createElement('div');act.className='eact';act.appendChild(eduBtn('Study it'+(nm?' on '+nm.replace(/ \(.*\)$/,''):''),()=>{$('eduSrc').value=nm;eduDeploy()},true));act.appendChild(eduBtn('I’ll paste a link',()=>{$('eduSrc').value='';$('eduSrc').focus()}));m.appendChild(act)}
+    if(d.handoff&&d.handoff.task){const p=document.createElement('p');p.style.cssText='margin:8px 0 0;color:var(--mist);font-size:14px';p.textContent='Job: '+d.handoff.task+(d.handoff.done?' Done looks like: '+d.handoff.done:'');m.appendChild(p);
+      const act=document.createElement('div');act.className='eact';act.appendChild(eduBtn('Hand it off',()=>eduHand(d.handoff.task,d.handoff.done),true));m.appendChild(act)}
+    if(d.chips&&d.chips.length){const c=document.createElement('div');c.className='echips';d.chips.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',()=>{c.remove();eduSend(x)});c.appendChild(b)});m.appendChild(c)}
+    if(d.progress)eduProgress(d.progress);
+  }catch(_){th.remove();eduSay(l,'I couldn’t reach the server. Check your connection and try again.')}
+  finally{EDU.busy=false;eduCan();eduThread(l).scrollTop=1e9}}
+async function eduDeploy(){if(EDU.busy)return;const l='study';if(EDU.lane!==l)eduLane(l);
+  const raw=$('eduSrc').value.trim(),typed=$('eduIn').value.trim();
+  const isLink=/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(raw)&&/[./]/.test(raw);
+  const pick=eduSources().find(([k,n])=>n.toLowerCase()===raw.toLowerCase()||k===raw.toLowerCase());
+  const goal=typed||EDU.goal;
+  if(!raw&&!goal){eduSay(l,'Paste a link, or tell me what to learn and pick a source.');$('eduSrc').focus();return}
+  if(!isLink&&!pick&&raw){eduSay(l,'Pick a source from the list, or paste a full link from one of them.');return}
+  if(!isLink&&!goal){eduSay(l,'What should I learn from '+pick[1]+'? Type it below, then press Deploy.');$('eduIn').focus();return}
+  if(!activated){eduMsg(l,'you',(goal?goal+' · ':'')+(raw||''));eduSay(l,'Sign in first, and I’ll start studying.');setTimeout(()=>eduSignin(),700);return}
+  const link=isLink?(/^https?:\/\//i.test(raw)?raw:'https://'+raw):'';
+  eduMsg(l,'you',(goal?'Study: '+goal:'Study this')+(link?'\n'+link:' on '+pick[1]));if(typed)$('eduIn').value='';
+  EDU.busy=true;eduCan();const th=eduMsg(l,'think',link?'Reading it now. This takes about a minute…':'Finding the right material on '+pick[1]+'. This takes about a minute…');
+  try{const {ok,status,d}=await eduApi('/auth/edu/study',{goal,link,source:pick?pick[0]:''});th.remove();
+    if(status===401){activated=false;eduSay(l,'Your sign-in ran out. Sign in again and press Deploy.');setTimeout(()=>eduSignin(),700);return}
+    if(!ok){eduSay(l,d.error||'I couldn’t study that just now. Try again in a minute.');return}
+    $('eduSrc').value='';EDU.goal='';
+    if(!d.kept||!d.kept.length){eduSay(l,'I read '+(d.title||'it')+', but nothing in it fits your work.'+(d.skipped?' '+d.skipped:'')+' Try another source.');}
+    else{eduKept(l,d);eduSay(l,'Lesson learned. I’ll use '+(d.kept.length===1?'it':'these')+' on your next jobs.')}
+    if(d.progress)eduProgress(d.progress);EDU.loaded=0;
+  }catch(_){th.remove();eduSay(l,'I couldn’t reach the server. Check your connection and try again.')}
+  finally{EDU.busy=false;eduCan()}}
+document.querySelectorAll('.lane').forEach(b=>b.addEventListener('click',()=>eduLane(b.dataset.lane)));
+$('eduIn').addEventListener('input',eduCan);
+$('eduForm').addEventListener('submit',e=>{e.preventDefault();eduSend($('eduIn').value)});
+$('eduDeploy').addEventListener('click',eduDeploy);
+$('eduSrc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();eduDeploy()}});
+eduFillSources();eduLane('study');
 /* modals */
 function setModal(id,open){$(id).hidden=!open;if(open){setSide(false);setEmp(false)}}
 ['searchModal','setModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)setModal(id,false)}));
