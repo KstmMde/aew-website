@@ -32,7 +32,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:v
 <main>
 <a class="back" href="/">← Back to AI Employee Workflow</a>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated October 30, 2026</p>
+<p class="date">Last updated December 11, 2026</p>
 
 <p>AI Employee Workflow (“AEWAI”, “we”) runs aiemployeeworkflow.com, where you can hand tasks to an AI Employee. This page explains what we collect, why, and the choices you have. The short version: we only collect what you send us or what we need to run the service, and we never sell your information.</p>
 
@@ -42,14 +42,16 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:v
 <li><b>When you sign in with LinkedIn:</b> your name, email address and profile picture, plus LinkedIn’s member ID so we can recognize you next time. We do not get your LinkedIn password, and we never post anything on your behalf.</li>
 <li><b>When you join the waiting list or claim a founding spot:</b> the details you type in, such as your name, email, what you do, an optional phone number and the first task you’d hand off.</li>
 <li><b>When you give your AI Employee a task:</b> the words of the task and any file you upload with it.</li>
-<li><b>Basic technical data:</b> a scrambled (hashed) version of your internet address so we can enforce the free daily task limit, and a random ID stored in your browser so your AI Employee can keep the thread of a conversation.</li>
+<li><b>When you talk to your AI Employee:</b> your voice is sent to a speech service that turns it into text, and that text becomes your task or message. Spoken replies are made the same way, from text into speech. We keep the text, not the recording. We also count how many minutes of voice each account uses a day, to keep within daily voice limits.</li>
+<li><b>Basic technical data:</b> a scrambled (hashed) version of your internet address, stored with each task, and a random ID stored in your browser so your AI Employee can keep the thread of a conversation.</li>
 </ul>
 
 <h2>How we use it</h2>
 <ul>
 <li>To sign you in and keep you signed in.</li>
 <li>To run the tasks you ask for and send the finished work back to you.</li>
-<li>To reply to you about founding spots, the waiting list and your account.</li>
+<li>To reply to you about founding spots, the waiting list and your account. When you join the waiting list or claim a founding spot, the details you entered are sent to our team as an alert, by email and in our team chat, so a real person can get back to you.</li>
+<li>To count your daily tasks. Daily limits are counted per account, by your email address, across your Google and LinkedIn sign-ins.</li>
 <li>To protect the service from bots and abuse, including daily limits.</li>
 </ul>
 
@@ -60,6 +62,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:v
 <li><b>Google</b> handles “Sign in with Google.”</li>
 <li><b>LinkedIn</b> handles “Sign in with LinkedIn.”</li>
 <li><b>AI model providers</b> process the text of your tasks so your AI Employee can do the work.</li>
+<li><b>Speech providers</b> (Cloudflare Workers AI and Deepgram) turn what you say into text, and your AI Employee’s replies into speech.</li>
 </ul>
 <p>We don’t sell or rent your information, and we don’t use it for advertising.</p>
 

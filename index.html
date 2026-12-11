@@ -284,7 +284,7 @@ body{padding-left:60px}
 .pill-s{font:500 12px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mist);white-space:nowrap}
 .pill-s.live{border-color:var(--mint);color:var(--mint)}
 .inline{display:flex;gap:8px;flex-wrap:wrap}
-.inline input,select{background:var(--ink);border:1px solid var(--line);color:var(--cloud);border-radius:12px;padding:10px 12px;font:15px var(--body);min-width:0}
+.inline input,select{background:var(--ink);border:1px solid var(--line);color:var(--cloud);border-radius:12px;padding:10px 12px;font:16px var(--body);min-width:0}
 .inline input{flex:1}
 .toast{min-height:18px;font-size:13.5px;color:var(--warm);margin:0}
 .btn.danger{border-color:color-mix(in srgb,var(--warm) 60%,transparent);color:var(--warm)}
@@ -425,7 +425,7 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .claim{display:grid;gap:12px;padding:22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--mint) 40%,transparent);background:var(--deep);margin-bottom:22px}
 .claim p{color:var(--mist);margin:0}
 .claim .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.claim input,.claim textarea,.waitlist input{background:var(--ink);border:1px solid var(--line);color:var(--cloud);border-radius:12px;padding:10px 12px;font:15px var(--body);min-width:0;width:100%}
+.claim input,.claim textarea,.waitlist input{background:var(--ink);border:1px solid var(--line);color:var(--cloud);border-radius:12px;padding:10px 12px;font:16px var(--body);min-width:0;width:100%}
 .claim .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 .privacy{color:var(--mist);font-size:13px;line-height:1.5;max-width:70ch;margin:0 0 28px}
@@ -436,6 +436,7 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .tier .price{font:600 14px var(--mono);color:var(--warm)}
 .tier h3{font-size:26px}
 .tier p{margin:0;color:var(--mist);font-size:15px}
+.terms ul{margin:0;padding-left:20px;max-width:70ch}.terms li{color:var(--mist);font-size:15px;line-height:1.5;margin:6px 0}
 .tier ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:4px}
 .emp{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(420px,100%);background:color-mix(in srgb,var(--deep) 92%,var(--ink));border-left:1px solid var(--line);
   padding:calc(env(safe-area-inset-top,0px) + 18px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);overflow-y:auto;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 80px -40px #000}
@@ -458,6 +459,7 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .tabs button:hover{color:var(--cloud)}
 .tabs button svg{width:19px;height:19px}
 .tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--mint) 18%,var(--deep));color:var(--cloud)}
+@media (hover:none){.tabs{border-radius:18px}.tabs button{border-radius:14px;padding:8px 3px;gap:4px;align-content:start}.tabs button::after{position:static;transform:none;opacity:1;background:none;border:0;padding:0;white-space:normal;text-align:center;font:500 11px/1.2 var(--body);color:inherit}}
 .tabpane h4{font:700 17px var(--display);margin:6px 0 12px}
 .feed{display:grid;gap:4px;margin-bottom:18px}
 .ev{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 6px;border-radius:12px;animation:rise .4s ease both}
@@ -784,6 +786,19 @@ body.dv-open{overflow:hidden}
   </div>
   <p class="tiersnote">Coming soon. Details may change.</p>
 
+  <div class="terms" id="overtime">
+    <h2 class="secthead">How overtime works</h2>
+    <p class="sectsub">Overtime is any task past your daily tasks, or one job that costs more than an included task covers. It’s never turned away. You get a quote first.</p>
+    <ul>
+      <li>Before an overtime job runs, you see its price, worked out from the live AI model cost. Tap Approve to start it, or Pass and nothing is charged.</li>
+      <li>Jobs that cost under $1 are charged at cost. Jobs over $1 are cost plus a flat 20%, added once.</li>
+      <li>Founding members pay 10% instead of 20% on jobs over $1.</li>
+      <li>Card processing fees on overtime are added to the overtime charge.</li>
+      <li>Free accounts get 3 tasks a day with no card. A card is only asked for when you go past them.</li>
+      <li>Every finished task includes 3 rounds of changes. After that, a change counts as a new task.</li>
+    </ul>
+  </div>
+
 </article>
 
 <article class="page" id="briefing" hidden>
@@ -853,7 +868,7 @@ body.dv-open{overflow:hidden}
   <div class="card"><div class="rowline"><span>Learn from my tasks<small>Helps it get better at your work</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Learn from my tasks"></button></div><div class="rowline"><span>Export my data<small>Everything it has learned and done</small></span><button class="btn" id="exportBtn">Export</button></div><div class="rowline"><span>Erase what it learned<small>Starts your AI Employee fresh</small></span><button class="btn danger" id="eraseBtn">Erase</button></div></div><p class="toast" id="dataNote" aria-live="polite"></p></div>
 <div data-pane-s="help" hidden><h3>Help &amp; support</h3>
   <div class="card"><b>Talk to a person</b><span class="sub">Questions, feedback or a task it got wrong. Email us and a human answers.</span><div class="copy"><code id="mail2">hello@aiemployeeworkflow.com</code><button class="btn" id="copy2">Copy</button></div></div>
-  <div class="card"><b>Privacy</b><span class="sub">We only use what you send us to run your AI Employee and reply to you. We never sell it. Email us any time to have it deleted.</span><div class="inline"><a class="btn" href="#pricing">Read more</a></div></div>
+  <div class="card"><b>Privacy</b><span class="sub">We only use what you send us to run your AI Employee and reply to you. We never sell it. Email us any time to have it deleted.</span><div class="inline"><a class="btn" href="/privacy">Read more</a></div></div>
   <div class="card"><b>How it works</b><span class="sub">The basics of pricing and Eduvolution (education + evolution).</span><div class="inline"><a class="btn" href="#pricing">Pricing</a><a class="btn" href="#eduvolution">Eduvolution</a></div></div></div></div></div></div>
 <button class="empchip" id="empChip" aria-label="Open your AI Employee"><span class="dot"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="3" y="2" width="3" height="8" rx="1.5" fill="#effcf8"/><rect x="10" y="2" width="3" height="8" rx="1.5" fill="#effcf8"/></svg></span>Your AI Employee<span class="count" id="empCount" hidden>0</span></button>
 <div class="scrim" id="empScrim" hidden></div>
@@ -1612,7 +1627,7 @@ function sharpen(s){
 }
 send.addEventListener('click',()=>{stopDictate();const t=clean(task.value);if(!t)return;if(needSignin(t,doneBox.value.trim()))return;if(awaiting){task.value='';const r=awaiting;awaiting=null;review.hidden=true;add('you',esc(t));r(t);return}
   const dn=doneBox.value.trim();if(!dn){doneBox.focus();return}if(!guardSend(t+'\n\nWhat done looks like: '+dn,true))return;task.value='';doneBox.value='';runTask(t,{done:dn})});
-let busy=false,lastTask='',awaiting=null,CLOUD=false,VOICE=false,qaPending=null;
+let busy=false,lastTask='',awaiting=null,CLOUD=false,VOICE=false,qaPending=null,lastCloud=null;
 const askUser=q=>new Promise(res=>{add('aew ask',`<small>Quick question</small>${q}`);say(q);setStatus('Waiting on you','idle');awaiting=res;showComposer();$('cmsg').focus()});
 async function runTask(text,opts={}){
   if(busy)return;busy=true;
@@ -1783,8 +1798,9 @@ async function cloudWork(id,token,path,body,text,fi){
 /* Overtime quote: a task estimated over the included cap waits here for Approve or Pass */
 function showQuote(id,token,d,text,fi){
   setStatus('Needs your OK','idle');G.state='idle';if(fi)fi.sub('Needs your OK');
-  const q=add('aew plan','<small>Bigger than an included task</small><div class="sum"></div><div class="row" style="margin-top:12px"><button class="btn go" type="button" data-approve>Approve</button><button class="link" type="button" data-pass>Pass</button></div>');
+  const q=add('aew plan','<small>Bigger than an included task</small><div class="sum"></div><div class="row" style="margin-top:12px"><button class="btn go" type="button" data-approve>Approve</button><button class="link" type="button" data-pass>Pass</button><a class="link" href="#pricing" data-terms>How overtime is priced</a></div>');
   q.querySelector('.sum').textContent=d.quoteText||('Overtime for this one is $'+Number(d.quote||0).toFixed(2)+'. Approve it and I’ll start, or pass and nothing is charged.');
+  q.querySelector('[data-terms]').addEventListener('click',e=>{e.preventDefault();go('pricing');setTimeout(()=>{const o=$('overtime');if(o)o.scrollIntoView({behavior:'smooth',block:'start'})},60)});
   const ap=q.querySelector('[data-approve]'),ps=q.querySelector('[data-pass]');
   ap.addEventListener('click',async()=>{lock(q);add('you','Approve');await cloudWork(id,token,'/auth/task/approve',{id,token},text,fi)});
   ps.addEventListener('click',async()=>{lock(q);add('you','Pass');let r;try{r=await cpost('/auth/task/pass',{id,token})}catch(_){r={ok:false,d:{}}}
@@ -1798,7 +1814,7 @@ function showResult(id,token,d,text,fi){
   m.querySelector('[data-pdf]').addEventListener('click',()=>openDoc(doc,true));
   m.querySelector('[data-copy]').addEventListener('click',e=>richCopy(doc,e.currentTarget));
   m.querySelector('[data-again]').addEventListener('click',()=>$('cmsg').focus());
-  const rv=m.querySelector('[data-rev]'),left=d.revisionsLeft??0;
+  const rv=m.querySelector('[data-rev]'),left=d.revisionsLeft??0;lastCloud={id,token,text,fi,left};
   if(left>0){rv.textContent=`Request changes (${left} left)`;rv.addEventListener('click',()=>{rv.hidden=true;const w=answerBox('What should change?','Make the change',async v=>{lock(m);add('you',esc(v));await cloudWork(id,token,'/auth/task/revise',{id,token,change:v},text,fi)});m.appendChild(w);w.querySelector('textarea').focus()})}
   else rv.hidden=true;
   setStatus('Done','done');G.happy=1;say('Your finished work is ready: '+doc.title);
@@ -1827,6 +1843,13 @@ function reply(html,choices){const m=add('aew',`<small>Your AI Employee</small>$
   say(m.textContent.replace(/^Your AI Employee/,''));
   if(choices){const c=document.createElement('div');c.className='choices';choices.forEach(([label,fn,primary])=>{const b=document.createElement('button');b.type='button';b.className='btn'+(primary?' go':'');b.textContent=label;b.addEventListener('click',()=>{c.remove();fn()});c.appendChild(b)});m.appendChild(c)}
   return m}
+async function takeOn(msg){const dn=(await askUser('What does done look like to you?')).trim();runTask(clean(msg),{silent:true,done:dn})}
+/* A change to the last task, not a new request: only clear edit wording counts (a new task that starts with "add" or has "but" in it is still a new task) */
+function isEdit(m){const s=m.toLowerCase().replace(/[’']/g,"'").trim(),obj="(it|that|this|them|those|the (last|result|draft|list|email|report|doc|document|plan|summary|answer|one))";
+  return /^(actually|instead)\b/.test(s)||/^(make|redo|shorten|lengthen|tweak|rewrite|rework) (it|that|this|them)\b/.test(s)
+    ||new RegExp("\\b(change|update|edit|revise|fix|tweak|redo|rewrite|shorten|lengthen|swap|switch) "+obj+"\\b").test(s)
+    ||/\b(to|in|on|for) the last (task|one|result)\b/.test(s)||/\binstead of\b/.test(s)
+    ||new RegExp("^(and |also |can you |could you |please )*(add|include|put|remove|take out|drop|cut) .*\\b(to|in|into|from|on) "+obj+"\\b").test(s)}
 async function converse(msg){
   openPanel('none');add('you',esc(msg));
   const typing=add('aew','<span class="dots" aria-label="Typing"><i></i><i></i><i></i></span>');G.amp=1;
@@ -1835,13 +1858,16 @@ async function converse(msg){
   if(/\b(status|done yet|finished|how('?s| is) it going|update me|where are we)\b/.test(low)){
     reply(lastTask?`Your last task is done and waiting for your OK: “${esc(titleOf(sharpen(lastTask).t))}”. You can see everything in your feed.`:'Nothing in progress yet. Tell me what to take off your plate.',lastTask?[['Open my feed',()=>setEmp(true)]]:null);return}
   if(/^(thanks|thank you|thx|appreciate|great|perfect|nice)\b/.test(low)){reply('Anytime. What’s next?');return}
-  if(lastTask&&/\b(actually|instead|change|also|add|make it|but|switch|update)\b/.test(low)){
+  if((lastCloud||lastTask)&&isEdit(msg)){const asNew=['Make it a new task',()=>takeOn(msg)];
+    if(CLOUD&&lastCloud){const c=lastCloud;
+      if(c.left>0){reply(`Got it. I’ll make that change to your last task. Changes are included (${c.left} left on that one), so it doesn’t use up a new task.`,[['Make the change',()=>{c.left--;cloudWork(c.id,c.token,'/auth/task/revise',{id:c.id,token:c.token,change:msg},c.text,c.fi)},true],asNew]);return}
+      reply('You’ve used the 3 included rounds of changes on that task, so this change would count as a new task.',[['Start it as a new task',()=>runTask(clean(c.text.replace(/[.!?]$/,'')+'. Change: '+msg),{silent:true}),true],['Leave it as is',()=>reply('No problem, it stays as it was.')]]);return}
     const merged=clean(lastTask.replace(/[.!?]$/,'')+'. Change: '+msg);
-    reply(`Got it. I’ll update the last task with that.`,[['Run the update',()=>runTask(merged,{silent:true}),true],['Leave it as is',()=>reply('No problem, it stays as it was.')]]);return}
+    reply(`Got it. I’ll run the last task again with that change.`,[['Run the update',()=>runTask(merged,{silent:true}),true],asNew]);return}
   for(const [re,ans,page] of REPLIES)if(re.test(low)){reply(ans,page?[['Tell me more',()=>go(page)]]:null);return}
   if(msg.split(/\s+/).length>=3&&!/\?\s*$/.test(msg)){
     const sz=sizeOf(msg);
-    reply(`Want me to take that on as a task?`,[['Yes, take it on',async()=>{const dn=(await askUser('What does done look like to you?')).trim();runTask(clean(msg),{silent:true,done:dn})},true],['Just talking',()=>reply('Got it, just talking. I’m here whenever you need something done.')]]);return}
+    reply(`Want me to take that on as a task?`,[['Yes, take it on',()=>takeOn(msg),true],['Just talking',()=>reply('Got it, just talking. I’m here whenever you need something done.')]]);return}
   if(/\?\s*$/.test(msg)){reply('Good question. Once I’m connected to your work, I’ll answer from your own files and trusted sources, and show you where every answer came from.');return}
   reply('I’m here. Tell me what you need done, or ask me about any task.');
 }
@@ -1864,7 +1890,7 @@ document.querySelectorAll('[data-goal]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('.goal .check').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-checked',String(c.getAttribute('aria-checked')!=='true'))));
 document.querySelectorAll('.switch').forEach(sw=>sw.addEventListener('click',()=>sw.setAttribute('aria-checked',String(sw.getAttribute('aria-checked')!=='true'))));
 $('calmSw').addEventListener('click',()=>{window.__calm=$('calmSw').getAttribute('aria-checked')==='true'});
-$('briefGen').addEventListener('click',()=>{$('briefNote').textContent=activated?'Saved. Your first briefing arrives tomorrow morning.':'Activate your AI Employee and your first briefing arrives the next morning.'});
+$('briefGen').addEventListener('click',()=>{$('briefNote').textContent='Briefings are coming soon. Nothing is saved or sent yet.'});
 /* library */
 let libFilter='all';
 function drawLib(){const L=$('libList');L.innerHTML='';const items=libItems.filter(i=>libFilter==='all'||i.kind===libFilter);
@@ -1901,7 +1927,7 @@ document.querySelectorAll('[data-spane]').forEach(b=>b.addEventListener('click',
   document.querySelectorAll('[data-pane-s]').forEach(p=>p.hidden=p.dataset.paneS!==b.dataset.spane)}));
 document.querySelectorAll('#setModal a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setModal('setModal',false)));
 $('acctBtn').addEventListener('click',()=>{if(!activated){setModal('setModal',false);go('');showSignin()}});
-$('invApply').addEventListener('click',()=>{$('invNote').textContent=$('invCode').value.trim()?'Invite codes open to founding members soon. We saved yours.':'Enter a code first.'});
+$('invApply').addEventListener('click',()=>{$('invNote').textContent='Invite codes are coming soon. Nothing was saved, so keep your code for now.'});
 document.querySelectorAll('[data-connect]').forEach(b=>b.addEventListener('click',()=>{$('conNote').textContent=`${b.dataset.connect} is coming soon. Your AI Employee will ask before using it.`}));
 $('exportBtn').addEventListener('click',()=>{$('dataNote').textContent='Exports are coming soon. You’ll get everything in one file.'});
 let eraseArm=false;$('eraseBtn').addEventListener('click',()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';$('dataNote').textContent='This clears what it learned about you. Your plan stays.';setTimeout(()=>{eraseArm=false;$('eraseBtn').textContent='Erase'},4000);return}
