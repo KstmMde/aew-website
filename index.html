@@ -433,7 +433,8 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .copy code{font:500 14px var(--mono);background:var(--ink);border:1px solid var(--line);padding:9px 12px;border-radius:10px;user-select:all}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tier{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
-.tier .price{font:600 14px var(--mono);color:var(--warm)}
+.tier .price{font:700 34px var(--display);color:var(--cloud);letter-spacing:-.02em;line-height:1.05}
+.tier .price small{font:500 13px var(--body);color:var(--mist);letter-spacing:0;margin-left:7px}
 .tier h3{font-size:26px}
 .tier p{margin:0;color:var(--mist);font-size:15px}
 .terms ul{margin:0;padding-left:20px;max-width:70ch}.terms li{color:var(--mist);font-size:15px;line-height:1.5;margin:6px 0}
@@ -695,7 +696,7 @@ body.dv-open{overflow:hidden}
   <a class="item" href="#pricing" title="Pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span class="label">Pricing</span></a>
   <div class="grouplabel">Your handoffs</div>
   <div class="recent" id="recent"><em>Tasks you hand off show up here.</em></div>
-  <div class="foot"><button class="item" id="openSettings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="label">Settings</span></button><a class="item" href="mailto:hello@aiemployeeworkflow.com" title="Email hello@aiemployeeworkflow.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="label">Email us</span></a><a class="item" href="#pricing" title="Start your 4-week founding program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="label">4-week founding program</span></a><button class="item" id="sideLogout" title="Log out" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span class="label">Log out</span></button></div>
+  <div class="foot"><button class="item" id="openSettings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="label">Settings</span></button><a class="item" href="mailto:hello@aiemployeeworkflow.com" title="Email hello@aiemployeeworkflow.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="label">Email us</span></a><a class="item" href="#pricing" title="Start your 30-day founding program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="label">30-day founding program</span></a><button class="item" id="sideLogout" title="Log out" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span class="label">Log out</span></button></div>
 </aside>
 
 <div id="tsBox" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999"></div>
@@ -835,13 +836,13 @@ body.dv-open{overflow:hidden}
   <div class="head">
     <span class="eyebrow">Pricing</span>
     <h2>Start free. Stay because it works.</h2>
-    <p>Founding spots are open now. Full plans are coming soon.</p>
+    <p>Founding spots are open now. Full plans are below.</p>
   </div>
   <div class="trial">
     <div>
       <span class="eyebrow">Only 10 spots</span>
       <h2>The Founding AI Employee Workflow Program</h2>
-      <p>A 4-week program where we build your AI Employee around the work you hand it. The first 3 weeks are free, no card needed.</p>
+      <p>A 30-day program where we build your AI Employee around the work you hand it. All 30 days are free, no card needed. Add a card only if you want to keep going after that.</p>
       <p><b>To keep going after week 3, add your card.</b> Pricing is shared before you’re charged.</p>
     </div>
     <div class="cta">
@@ -876,15 +877,15 @@ body.dv-open{overflow:hidden}
   </div>
   <p class="privacy" id="privacy"><b>Your privacy.</b> We only collect what you send us, like your name, email and the task you describe, and use it to run your AI Employee and reply to you. We never sell your information. Card details are only asked for after week 3, through a secure payment provider, and we don’t store them ourselves. Want something deleted? Email <a href="mailto:hello@aiemployeeworkflow.com">hello@aiemployeeworkflow.com</a>. <a href="/privacy">Read the full privacy policy</a>.</p>
 
-  <h2 class="secthead">Full plans · coming soon</h2>
-  <p class="sectsub">Here’s how plans will work once they open. Founding members and the waiting list hear first.</p>
+  <h2 class="secthead">Full plans</h2>
+  <p class="sectsub">Here’s what the full plans cost when they open. Founding members and the waiting list hear first.</p>
 
   <div class="tiers">
-    <div class="tier"><span class="price">Coming soon</span><h3>AI Employee</h3><p>For your first handoffs.</p><ul><li>Your own AI Employee</li><li>Voice and text requests</li><li>Up to 5 finished tasks a day</li><li>Every job finished</li><li>Proof on every job</li></ul></div>
-    <div class="tier"><span class="price">Coming soon</span><h3>Eduvolution</h3><p>For a steady weekly load.</p><ul><li>Everything in AI Employee</li><li>Up to 10 finished tasks a day</li><li>Eduvolution (education + evolution): your employee trains on the job</li><li>A breakdown of every job, so you understand your system</li><li>Your employee learns your business</li></ul></div>
-    <div class="tier"><span class="price">Coming soon</span><h3>Digital Twin</h3><p>For handing off a whole role.</p><ul><li>Everything in AI Employee and Eduvolution</li><li>You unlock your Digital Twin (an AI trained on how you work)</li><li>Handles the work on its own (no hand-holding needed)</li><li>Up to 20 finished tasks a day</li><li>Your business data, yours to keep (everything it learned about how you work)</li><li>Always-on employee (works while you sleep, ready for your approval when you wake)</li></ul></div>
+    <div class="tier"><h3>AI Employee</h3><span class="price">$149<small>a month</small></span><p>For your first handoffs.</p><ul><li>Your own AI Employee</li><li>Voice and text requests</li><li>Up to 5 finished tasks a day</li><li>Every job finished</li><li>Proof on every job</li></ul></div>
+    <div class="tier"><h3>Eduvolution</h3><span class="price">$249<small>a month</small></span><p>For a steady weekly load.</p><ul><li>Everything in AI Employee</li><li>Up to 10 finished tasks a day</li><li>Eduvolution (education + evolution): your employee trains on the job</li><li>A breakdown of every job, so you understand your system</li><li>Your employee learns your business</li></ul></div>
+    <div class="tier"><h3>Digital Twin</h3><span class="price">$449<small>a month</small></span><p>For handing off a whole role.</p><ul><li>Everything in AI Employee and Eduvolution</li><li>You unlock your Digital Twin (an AI trained on how you work)</li><li>Handles the work on its own (no hand-holding needed)</li><li>Up to 20 finished tasks a day</li><li>Your business data, yours to keep (everything it learned about how you work)</li><li>Always-on employee (works while you sleep, ready for your approval when you wake)</li></ul></div>
   </div>
-  <p class="tiersnote">Coming soon. Details may change.</p>
+  <p class="tiersnote">Founding members keep their founding rate for good. Details may change.</p>
 
   <div class="terms" id="overtime">
     <h2 class="secthead">How overtime works</h2>
@@ -977,8 +978,8 @@ body.dv-open{overflow:hidden}
 <div data-pane-s="connectors" hidden><h3>Connectors</h3><p class="sub" style="color:var(--mist);margin:-6px 0 14px">Connect the tools you already use so your AI Employee can work inside them.</p>
   <div class="card"><div class="rowline"><span>Gmail<small>Read and draft emails</small></span><button class="btn" data-connect="Gmail">Connect</button></div><div class="rowline"><span>Google Calendar<small>Check and book time</small></span><button class="btn" data-connect="Google Calendar">Connect</button></div><div class="rowline"><span>Google Drive<small>Find and save files</small></span><button class="btn" data-connect="Google Drive">Connect</button></div><div class="rowline"><span>Stripe<small>See payments and invoices</small></span><button class="btn" data-connect="Stripe">Connect</button></div><div class="rowline"><span>ManyChat<small>Instagram and Facebook DMs</small></span><button class="btn" data-connect="ManyChat">Connect</button></div></div><p class="toast" id="conNote" aria-live="polite"></p></div>
 <div data-pane-s="billing" hidden><h3>Billing</h3>
-  <div class="card"><div class="top"><span><b>Founding program</b><br><span class="sub">4 weeks · first 3 free · add a card to keep going</span></span><a class="btn go" href="#pricing">Details</a></div></div>
-  <div class="card"><div class="rowline"><span>Payment method<small>Added after week 3 of the founding program</small></span><span class="pill-s">None yet</span></div></div></div>
+  <div class="card"><div class="top"><span><b>Founding program</b><br><span class="sub">30 days free · add a card to keep going</span></span><a class="btn go" href="#pricing">Details</a></div></div>
+  <div class="card"><div class="rowline"><span>Payment method<small>Added after your 30 free days</small></span><span class="pill-s">None yet</span></div></div></div>
 <div data-pane-s="secure" hidden><h3>Secure store</h3>
   <div class="card"><b>Keys and passwords</b><span class="sub">Logins your AI Employee needs are stored encrypted. They’re never shown in chats, feeds or reports, and you can remove them any time.</span><div class="rowline"><span>Stored items</span><span class="pill-s">0</span></div></div></div>
 <div data-pane-s="permissions" hidden><h3>Permissions</h3><p class="sub" style="color:var(--mist);margin:-6px 0 14px">You set the boundaries. It never goes past them.</p>
@@ -1794,7 +1795,7 @@ async function runTask(text,opts={}){
   }
   clearInterval(clock);card.classList.add('finished');doing.textContent='Worked through it';fi.done('Done. Ready for your OK');recordDone(titleOf(sharpen(text).t),text);{const w=sharpen(text).when;if(w){const l=$('schedList');if(l.textContent.includes('Nothing recurring'))l.innerHTML='';const r=document.createElement('div');r.innerHTML='<span></span><span class="on"></span>';r.children[0].textContent=titleOf(sharpen(text).t);r.children[1].textContent=w[0].toUpperCase()+w.slice(1).toLowerCase();l.appendChild(r)}}
   setStatus('Done','done');
-  const h=add('aew handoff',`<b>It’s done. Next?</b>That was a preview of how your AI Employee works. Founding members get 3 weeks free, and it hands each task back just like this.
+  const h=add('aew handoff',`<b>It’s done. Next?</b>That was a preview of how your AI Employee works. Founding members get 30 days free, and it hands each task back just like this.
     <p class="tease">The more we work together, the more I understand how you work.</p>
     <div class="row" style="margin-top:12px"><a class="btn go" href="#pricing">Claim a founding spot</a><button class="link" id="again">Tell me another task</button><button class="link" data-feed>See it in your feed</button><a class="link" href="#twin">What’s a Digital Twin?</a></div>`);
   h.querySelector('[data-feed]').addEventListener('click',()=>setEmp(true));
@@ -1961,7 +1962,7 @@ const cmsg=$('cmsg');
 cmsg.addEventListener('input',()=>$('csend').disabled=!cmsg.value.trim());
 $('cmic').addEventListener('click',()=>{if(awaiting||qaPending){dictate(cmsg,$('cmic'),()=>$('csend').disabled=!cmsg.value.trim());return}if(busy)return;startListen()});
 const REPLIES=[
-  [/\b(cost|price|pricing|how much|charge)\b/i,'Right now there are 10 founding spots: 4 weeks, the first 3 free. Full plans are coming soon.','pricing'],
+  [/\b(cost|price|pricing|how much|charge)\b/i,'Right now there are 10 founding spots: 30 days free, no card needed. Full plans are $149, $249 and $449 a month.','pricing'],
   [/\b(twin|digital twin)\b/i,'Your Digital Twin opens in three layers as you level up in Study, Execute and Evolve. It’s earned by work that gets done, not by certificates.','twin'],
   [/\b(eduvolution|learn|teach)\b/i,'That’s Eduvolution: education plus evolution equals execution. Three conversations, Study, Execute and Evolve. I learn what you want me to learn, and work how you want me to work.','eduvolution'],
   [/\b(data|privacy|private|my information)\b/i,'Your information stays yours. You can see it, export it, or erase it any time in Settings, under Data controls.',null]];
