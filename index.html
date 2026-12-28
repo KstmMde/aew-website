@@ -6,7 +6,6 @@
 <!-- Address of the AEWAI buffer service. Empty = demo mode (nothing is sent anywhere). -->
 <meta name="aew-api" content="https://aew-forms.aew-workflow.workers.dev">
 <meta name="aew-turnstile" content="0x4AAAAAAFs829_Xa-ysoAu-">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <title>AI Employee Workflow</title>
 <meta name="description" content="AI Employee Workflow gives small business owners and professionals an AI Employee you hand work to by voice. Say the task, watch it work, and get it done.">
 <link rel="canonical" href="https://aiemployeeworkflow.com/">
@@ -1036,7 +1035,10 @@ body.dv-open{overflow:hidden}
 /* ---------- Turnstile: bot check before sign-ups and orb tasks ---------- */
 const TS_KEY=(document.querySelector('meta[name="aew-turnstile"]')?.content||'').trim();
 let tsId=null,tsWait=null;
-function tsReady(){return new Promise((ok,no)=>{const t0=Date.now();(function chk(){if(window.turnstile)return ok();if(Date.now()-t0>15000)return no(new Error('ts-load'));setTimeout(chk,150)})()})}
+/* Dec 28 2026: load Turnstile's script only when a token is actually needed, instead of on every
+   page view. Ported from build/founder-lane. */
+let tsLoad=false;
+function tsReady(){if(!tsLoad&&!window.turnstile){tsLoad=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;document.head.appendChild(s)}return new Promise((ok,no)=>{const t0=Date.now();(function chk(){if(window.turnstile)return ok();if(Date.now()-t0>15000)return no(new Error('ts-load'));setTimeout(chk,150)})()})}
 async function getHumanToken(){
   if(!TS_KEY)return '';
   await tsReady();
