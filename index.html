@@ -6,7 +6,6 @@
 <!-- Address of the AEWAI buffer service. Empty = demo mode (nothing is sent anywhere). -->
 <meta name="aew-api" content="https://aew-forms.aew-workflow.workers.dev">
 <meta name="aew-turnstile" content="0x4AAAAAAFs829_Xa-ysoAu-">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <title>AI Employee Workflow</title>
 <meta name="description" content="AI Employee Workflow gives small business owners and professionals an AI Employee you hand work to by voice. Say the task, watch it work, and get it done.">
 <link rel="canonical" href="https://aiemployeeworkflow.com/">
@@ -1036,7 +1035,10 @@ body.dv-open{overflow:hidden}
 /* ---------- Turnstile: bot check before sign-ups and orb tasks ---------- */
 const TS_KEY=(document.querySelector('meta[name="aew-turnstile"]')?.content||'').trim();
 let tsId=null,tsWait=null;
-function tsReady(){return new Promise((ok,no)=>{const t0=Date.now();(function chk(){if(window.turnstile)return ok();if(Date.now()-t0>15000)return no(new Error('ts-load'));setTimeout(chk,150)})()})}
+/* Dec 28 2026: load Turnstile's script only when a token is actually needed, instead of on every
+   page view. Ported from build/founder-lane. */
+let tsLoad=false;
+function tsReady(){if(!tsLoad&&!window.turnstile){tsLoad=true;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;document.head.appendChild(s)}return new Promise((ok,no)=>{const t0=Date.now();(function chk(){if(window.turnstile)return ok();if(Date.now()-t0>15000)return no(new Error('ts-load'));setTimeout(chk,150)})()})}
 async function getHumanToken(){
   if(!TS_KEY)return '';
   await tsReady();
@@ -1776,35 +1778,16 @@ async function runTask(text,opts={}){
   if(!CLOUD)add('aew',`<small>Here’s what I heard</small>${esc(t)}${when&&!AEW_API?`<br><span class="note">Runs ${esc(when.toLowerCase())}. I’ll keep it on the schedule.</span>`:''}<br><span class="note">If that’s off, just tell me in your own words.</span>`);
   if(!CLOUD)await wait(pace);
   if(AEW_API){await runReal(text,files,sz,fi,done);busy=false;showComposer();return}
-  setStatus('Working it through','working');
-  /* the working line: dots, what it's doing right now, a running clock, tap to see the steps */
-  const card=add('aew work','<button class="workline" aria-expanded="false"><span class="spark" aria-hidden="true"><i></i><i></i><i></i></span><span class="doing">Reading your task</span><span class="secs">0s</span><span class="chev" aria-hidden="true">›</span></button><div class="detail" hidden><ul class="trail"></ul><button class="link" data-go="eduvolution">How does this work?</button></div>');
-  const wl=card.querySelector('.workline'),det=card.querySelector('.detail'),doing=card.querySelector('.doing'),secs=card.querySelector('.secs');
-  wl.addEventListener('click',()=>{det.hidden=!det.hidden;wl.setAttribute('aria-expanded',String(!det.hidden))});
-  card.querySelector('[data-go]').addEventListener('click',()=>go('eduvolution'));
-  const t0=Date.now(),clock=setInterval(()=>secs.textContent=Math.floor((Date.now()-t0)/1000)+'s',250);
-  const trail=card.querySelector('.trail');
-  for(const [now,step,chips] of [
-    ['Reading your task','Pinned down what “done” means for you','<span>your words</span>'],
-    ['Checking the playbook','Pulled the standard playbook for this kind of task','<span>industry rulebooks</span><span>public data</span>'],
-    ['Drafting it','Drafted it and checked it against what you asked',''],
-    ['Packaging it for you','Packaged it so you can approve in one look','']]){
-    doing.textContent=now;fi.sub(now);G.state=now==='Checking the playbook'?'searching':'working';
-    const li=document.createElement('li');li.innerHTML=`<div>${step}${chips?`<div class="chips">${chips}</div>`:''}</div>`;trail.appendChild(li);
-    await wait(pace*1.6);li.classList.add('done');
-  }
-  clearInterval(clock);card.classList.add('finished');doing.textContent='Worked through it';fi.done('Done. Ready for your OK');recordDone(titleOf(sharpen(text).t),text);{const w=sharpen(text).when;if(w){const l=$('schedList');if(l.textContent.includes('Nothing recurring'))l.innerHTML='';const r=document.createElement('div');r.innerHTML='<span></span><span class="on"></span>';r.children[0].textContent=titleOf(sharpen(text).t);r.children[1].textContent=w[0].toUpperCase()+w.slice(1).toLowerCase();l.appendChild(r)}}
-  setStatus('Done','done');
-  const h=add('aew handoff',`<b>It’s done. Next?</b>That was a preview of how your AI Employee works. Founding members get 30 days free, and it hands each task back just like this.
-    <p class="tease">The more we work together, the more I understand how you work.</p>
-    <div class="row" style="margin-top:12px"><a class="btn go" href="#pricing">Claim a founding spot</a><button class="link" id="again">Tell me another task</button><button class="link" data-feed>See it in your feed</button><a class="link" href="#twin">What’s a Digital Twin?</a></div>`);
-  h.querySelector('[data-feed]').addEventListener('click',()=>setEmp(true));
-  h.querySelector('#again').addEventListener('click',()=>{$('cmsg').focus()});
+  /* Dec 28 2026: no buffer address configured. A real visitor must never be shown a fabricated
+     "working... done" run, so say plainly that the service can't be reached and stop here. */
+  typing.remove();
+  setStatus('Can’t reach the service right now','idle');
+  add('aew','<small>Your AI Employee</small><b>I can’t reach the service right now.</b>Nothing was sent and nothing was counted against your day. Try again in a few minutes, or email <a href="mailto:hello@aiemployeeworkflow.com">hello@aiemployeeworkflow.com</a> and a person will pick it up.');
   busy=false;showComposer();
 }
 /* ---------- Real path: buffer service -> relay on the Mini -> finished work back ---------- */
 const AEW_API=(()=>{let a=(document.querySelector('meta[name="aew-api"]')?.content||'').trim();
-  try{const q=new URLSearchParams(location.search).get('api');if(q&&/^(localhost|127\.0\.0\.1|)$/.test(location.hostname))a=q}catch(_){}
+  try{const q=new URLSearchParams(location.search).get('api');if(q&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))a=q}catch(_){}
   return a.replace(/\/$/,'')})();
 /* Dec 10 2026: the visitor id counts anonymous use. It is never an identity, and it is cleared and made
    fresh on sign-in and on sign-out, so a shared or handed-over phone never carries the last person's work. */
@@ -1845,8 +1828,8 @@ async function runReal(text,files,sz,fi,done=''){
       const out=m.querySelector('.out');out.innerHTML=mdRender(d.result);
       m.querySelector('[data-copy]').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(out.innerText.trim());e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy'}});
       fi.done('Done. Ready for your OK');recordDone(titleOf(sharpen(text).t),text);setStatus('Done','done');G.happy=1;
-      const h=add('aew handoff','<b>It’s done. Next?</b>It’s saved in your feed too.<div class="row" style="margin-top:12px"><button class="link" id="again">Tell me another task</button><button class="link" data-feed>See it in your feed</button></div>');
-      h.querySelector('[data-feed]').addEventListener('click',()=>setEmp(true));h.querySelector('#again').addEventListener('click',()=>$('cmsg').focus());
+      const h=add('aew handoff','<b>It’s done. Next?</b>It’s saved in your feed too.<div class="row" style="margin-top:12px"><button class="link" data-again>Tell me another task</button><button class="link" data-feed>See it in your feed</button></div>');
+      h.querySelector('[data-feed]').addEventListener('click',()=>setEmp(true));h.querySelector('[data-again]').addEventListener('click',()=>$('cmsg').focus());
       return}
   }
   fail('This is taking longer than it should.');
