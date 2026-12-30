@@ -704,7 +704,7 @@ body.dv-open{overflow:hidden}
   <button class="globe" id="globeBtn" aria-label="Tap to talk to your AI Employee" title="Tap to talk"><canvas id="globe"></canvas></button>
   <div class="line"><p class="hello" aria-hidden="true">Welcome to <b>AI Employee Workflow</b></p>
   <p class="hello h2" aria-hidden="true">Tell me the job you want completed <b>in your own words.</b></p>
-  <p class="invite glow" id="invite">Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span></p></div>
+  <p class="invite glow" id="invite">Tap to activate. Speak your task. <span>You’ll see it written out before you hand it off.</span></p></div>
   <p class="invite-sub" id="inviteSub">Your AI Employee starts working the moment you give it its first task.</p>
   <div class="orbpick closed" id="orbPick"><span class="oswset" id="oswSet" role="radiogroup" aria-label="Pick your orb color"><button class="osw" role="radio" data-orb="green" aria-checked="true" aria-label="Green orb" title="Green" style="--c:#2ee8b5"></button><button class="osw" role="radio" data-orb="blue" aria-checked="false" aria-label="Blue orb" title="Blue" style="--c:#4da3ff"></button><button class="osw" role="radio" data-orb="red" aria-checked="false" aria-label="Red orb" title="Red" style="--c:#ff5468"></button><button class="osw" role="radio" data-orb="yellow" aria-checked="false" aria-label="Yellow orb" title="Yellow" style="--c:#ffd23f"></button><button class="osw" role="radio" data-orb="purple" aria-checked="false" aria-label="Purple orb" title="Purple" style="--c:#a86bff"></button><button class="osw" role="radio" data-orb="pink" aria-checked="false" aria-label="Pink orb" title="Pink" style="--c:#ff6bd6"></button></span><button class="ocaret" id="oCaret" aria-label="Show orb colors" aria-expanded="false" aria-controls="oswSet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="sheet" id="signin" hidden>
@@ -1636,12 +1636,12 @@ function introLeft(){try{if(document.documentElement.classList.contains('no-hell
 function greetFade(){const iv=$('invite');clearTimeout(greetT);iv.classList.remove('greetout');const wait=introLeft();iv.style.animation=wait?'inviteIn .9s ease '+Math.round(wait)+'ms both':'none';
   greetT=setTimeout(()=>{iv.classList.add('greetout');
     greetT=setTimeout(()=>{if(!activated)return;iv.classList.remove('greetout');iv.classList.add('glow');
-      iv.innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';
+      iv.innerHTML='Tap to activate. Speak your task. <span>You’ll see it written out before you hand it off.</span>';
       iv.style.animation='inviteIn .6s ease both,glow 3.4s ease-in-out .6s infinite'},900)},3000+wait)}
 function activate(via){
   activated=true;activatedVia=via||'';resetVid();syncAcct();setTimeout(()=>{try{eduLoad(true)}catch(_){}},0);if(pendingTask){const t=pendingTask,d=pendingDone;pendingTask='';pendingDone='';setTimeout(()=>{task.value=t;if(d)doneBox.value=d;canSend();toReview('Here’s the task. Edit anything, then hand it off.')},350)}$('signin').hidden=true;G.happy=1;G.wake=1;
   $('invite').classList.remove('glow');$('invite').innerHTML='Welcome. <span>Tell me the task in your own words.</span>';$('invite').hidden=false;greetFade();
-  $('inviteSub').textContent='Tap me to talk, or type it below. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
+  $('inviteSub').textContent='Tap to activate. Speak your task. You’ll see it written out before you hand it off.';$('inviteSub').hidden=false;$('typeInstead').hidden=false;
   setStatus(via?`Activated with ${via}`:'Activated','idle');
 }
 document.querySelectorAll('[data-sso]').forEach(b=>b.addEventListener('click',()=>{
@@ -2231,7 +2231,7 @@ $('exportBtn').addEventListener('click',async()=>{const b=$('exportBtn'),n=$('da
 let eraseArm=false;$('eraseBtn').addEventListener('click',()=>{if(!eraseArm){eraseArm=true;$('eraseBtn').textContent='Tap again to erase';$('dataNote').textContent='This clears what it learned about you. Your plan stays.';setTimeout(()=>{eraseArm=false;$('eraseBtn').textContent='Erase'},4000);return}
   eraseArm=false;$('eraseBtn').textContent='Erase';FIN.tasks=[];FIN.at=0;lsSet('aew_delivered',{});lsSet('aew_takes',[]);lsSet('aew_cab_seen','');drawHo();drawCab();drawTakes();cabDotSync();$('dataNote').textContent='Erased. Your AI Employee starts fresh.'});
 $('logout').addEventListener('click',()=>{fetch('/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});activated=false;activatedVia='';resetVid();syncAcct();setModal('setModal',false);go('');
-  clearTimeout(greetT);$('invite').classList.remove('greetout');$('invite').style.animation='';$('invite').classList.add('glow');$('invite').innerHTML='Tap me to talk, or type it below. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
+  clearTimeout(greetT);$('invite').classList.remove('greetout');$('invite').style.animation='';$('invite').classList.add('glow');$('invite').innerHTML='Tap to activate. Speak your task. <span>You’ll see it written out before you hand it off.</span>';$('inviteSub').textContent='Your AI Employee starts working the moment you give it its first task.';
   panel.hidden=true;home.classList.remove('talking');$('invite').hidden=false;$('inviteSub').hidden=false;$('typeInstead').hidden=false;$('signin').hidden=true;$('composer').hidden=true;home.classList.remove('chatting');thread.innerHTML='';setStatus('Signed out','idle')});
 $('copy2').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('mail2').textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('mail2'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)});
 const _useTask=useTask;useTask=function(u){_useTask(u);$('setUse').textContent='';$('setBar').style.width=Math.min(100,used/CAP*100)+'%'};
