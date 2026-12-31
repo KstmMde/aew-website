@@ -473,6 +473,7 @@ textarea::placeholder{color:color-mix(in srgb,var(--mist) 55%,transparent)}
 .ev span{display:block;color:var(--mist);font-size:14px;line-height:1.4}
 .ev time{display:block;color:color-mix(in srgb,var(--mist) 70%,transparent);font:500 12.5px var(--mono);margin-top:3px}
 .ev .sample{display:inline;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warm);margin-left:6px}
+.li .sample{display:none}
 .kv{display:grid;gap:10px}
 .kv div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}
 .kv div span:last-child{color:var(--mist);text-align:right}
@@ -628,7 +629,7 @@ body.dv-open{overflow:hidden}
 .hodone summary{cursor:pointer;list-style:none}
 .hodone summary::-webkit-details-marker{display:none}
 /* Eduvolution: three conversations (Dec 11 2026) */
-.edu{display:grid;gap:16px;max-width:760px}
+.edu{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:760px}
 .lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .lane{display:grid;gap:4px;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--deep) 70%,transparent);color:var(--cloud);cursor:pointer;font:inherit}
 .lane:hover{border-color:color-mix(in srgb,var(--mint) 50%,var(--line))}
@@ -636,7 +637,7 @@ body.dv-open{overflow:hidden}
 .lane .ln{font:700 19px var(--display)}
 .lane .lq{font-size:13.5px;color:var(--mist)}
 .lane .lv{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-top:4px}
-.convo{border:1px solid var(--line);border-radius:20px;background:var(--ink);padding:16px;display:grid;gap:12px}
+.convo{border:1px solid var(--line);border-radius:20px;background:var(--ink);padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .ethread{display:grid;gap:10px;max-height:52vh;overflow:auto;padding:2px}
 .em{max-width:88%;padding:10px 14px;border-radius:16px;background:var(--deep);border:1px solid var(--line);font-size:15.5px;line-height:1.45;animation:rise .35s ease both;white-space:pre-wrap;overflow-wrap:anywhere}
 .em.you{justify-self:end;background:color-mix(in srgb,var(--warm) 13%,var(--deep));border-color:color-mix(in srgb,var(--warm) 30%,transparent)}
